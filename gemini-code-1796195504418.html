@@ -1,0 +1,2980 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>qh king japir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #ccfbf1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #d97706;
+      --warning-solid: #f59e0b;
+      --warning-bg: #fef3c7;
+      --warning-border: #fcd34d;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #14b8a6;
+      --primary-hover: #0d9488;
+      --primary-soft: rgba(20, 184, 166, 0.16);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --success: #4ade80;
+      --success-bg: rgba(22, 163, 74, 0.18);
+      --success-border: #22c55e;
+      --danger: #f87171;
+      --danger-bg: rgba(220, 38, 38, 0.18);
+      --danger-border: #ef4444;
+      --warning: #fbbf24;
+      --warning-solid: #d97706;
+      --warning-bg: rgba(217, 119, 6, 0.22);
+      --warning-border: #f59e0b;
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      padding-bottom: 3rem;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      padding: 0.8rem 1.25rem;
+    }
+
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand h1 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92rem;
+    }
+
+    .timer-pill.active {
+      display: inline-flex;
+    }
+
+    .timer-pill.urgent {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 0.52rem 0.95rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      filter: brightness(1.08);
+      color: #ffffff;
+    }
+
+    .btn-doubt {
+      background: var(--surface-alt);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .btn-doubt.active {
+      background: var(--warning-solid);
+      border-color: var(--warning-solid);
+      color: #ffffff;
+    }
+
+    .btn-doubt:hover:not(:disabled) {
+      border-color: var(--warning-solid);
+      color: var(--warning);
+    }
+
+    .btn-doubt.active:hover:not(:disabled) {
+      color: #ffffff;
+      filter: brightness(1.05);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1160px;
+      margin: 1.25rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    /* Control Panel */
+    .control-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .control-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .segmented {
+      display: grid;
+      gap: 0.4rem;
+      background: var(--surface-alt);
+      padding: 0.32rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .segmented.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .segmented.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 560px) {
+      .segmented.cols-2,
+      .segmented.cols-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 0.56rem 0.55rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .seg-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+    }
+
+    .seg-btn[data-mode="ilmu"].active {
+      background: var(--accent);
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.28);
+    }
+
+    .mode-desc {
+      margin-top: 0.9rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.28rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Exam Result Banner */
+    .result-card {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .result-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .score-circle {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 0.65rem 1.3rem;
+      text-align: center;
+    }
+
+    .score-circle .score-num {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-circle .score-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .result-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.7rem;
+    }
+
+    .metric-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem;
+    }
+
+    .metric-box span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .metric-box strong {
+      font-size: 1.1rem;
+    }
+
+    /* Workspace: Single Question Stage + Sidebar */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Single Question Card */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease;
+    }
+
+    .q-card.status-correct {
+      border-top: 5px solid var(--success);
+    }
+
+    .q-card.status-wrong {
+      border-top: 5px solid var(--danger);
+    }
+
+    .q-card.status-unanswered {
+      border-top: 5px solid var(--warning);
+    }
+
+    .q-card.status-ilmu {
+      border-top: 5px solid var(--accent);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      gap: 0.5rem;
+    }
+
+    .q-header-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .q-num {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+    }
+
+    .q-topic-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .q-doubt-tag {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .q-doubt-tag.visible {
+      display: inline-block;
+    }
+
+    .q-status-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.72rem;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .q-status-badge.correct {
+      display: inline-block;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .q-status-badge.wrong {
+      display: inline-block;
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .q-status-badge.unanswered {
+      display: inline-block;
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .q-status-badge.ilmu {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .arabic-block {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: 1.7rem;
+      line-height: 2.3;
+      direction: rtl;
+      text-align: right;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.05rem 1.3rem;
+      margin-bottom: 1.1rem;
+      color: var(--text);
+    }
+
+    .arabic-block u {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
+      text-decoration-color: var(--primary);
+    }
+
+    .arabic-inline {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: 1.42rem;
+      padding: 0 0.25rem;
+      font-weight: 700;
+    }
+
+    .q-prompt {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 1.1rem;
+    }
+
+    .case-study-box {
+      font-weight: 400;
+      font-size: 0.95rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      margin: 0.65rem 0 0.95rem;
+      line-height: 1.65;
+    }
+
+    .case-study-verse {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: 1.6rem;
+      line-height: 2.1;
+      direction: rtl;
+      text-align: center;
+      margin: 0.45rem 0;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.78rem;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      background: var(--surface);
+      user-select: none;
+    }
+
+    .option-item:hover:not(.locked) {
+      border-color: var(--primary);
+      background: var(--surface-alt);
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-item.correct-answer {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+      color: var(--text);
+    }
+
+    .option-item.wrong-answer {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+
+    .option-item.locked {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.86rem;
+      background: var(--surface-alt);
+      transition: all 0.16s ease;
+    }
+
+    .option-item.selected .option-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-item.correct-answer .option-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-item.wrong-answer .option-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .option-text {
+      font-size: 0.95rem;
+      padding-top: 0.18rem;
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1.05rem 1.2rem;
+      border-radius: 11px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      font-size: 0.92rem;
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .explanation-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* Single-Question CBT Navigation Controls */
+    .cbt-nav-bar {
+      margin-top: 1.5rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .cbt-nav-center {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .shortcut-hint {
+      margin-top: 0.75rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-nav {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar-nav h3 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.36rem;
+      margin-bottom: 1rem;
+      max-height: 310px;
+      overflow-y: auto;
+      padding: 3px;
+    }
+
+    .nav-dot {
+      position: relative;
+      aspect-ratio: 1;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .nav-dot:hover {
+      border-color: var(--primary);
+    }
+
+    .nav-dot.current {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 1px;
+      transform: scale(1.04);
+      z-index: 2;
+    }
+
+    .nav-dot.answered {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .nav-dot.doubtful {
+      background: var(--warning-solid);
+      border-color: var(--warning-solid);
+      color: #ffffff;
+    }
+
+    .nav-dot.nav-correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .nav-dot.nav-wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .nav-dot.nav-ilmu {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .nav-dot.has-flag::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warning-solid);
+      border: 1.5px solid var(--surface);
+    }
+
+    .nav-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem 0.5rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .submit-exam-wrapper {
+      display: none;
+    }
+
+    .submit-exam-wrapper.visible {
+      display: block;
+    }
+
+    .w-full {
+      width: 100%;
+      padding: 0.72rem 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">QURDIS XII</span>
+        <h1>qh king japir</h1>
+      </div>
+      <div class="topbar-actions">
+        <div id="timerPill" class="timer-pill" title="Sisa Waktu Simulasi Ujian">
+          ⏱️ <span id="timerDisplay">120:00</span>
+        </div>
+        <button id="resetBtn" class="btn" type="button">↻ Reset</button>
+        <button id="themeToggle" class="btn" type="button" aria-label="Ubah Tema">🌙 Gelap</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Control Panel -->
+    <section class="control-panel">
+      <div class="control-grid">
+        <div class="control-group">
+          <label>1. Pilih Paket Soal</label>
+          <div class="segmented cols-2" id="packSelector">
+            <button type="button" class="seg-btn active" data-pack="sederhana">
+              Hidup Sederhana (30)
+            </button>
+            <button type="button" class="seg-btn" data-pack="lingkungan">
+              Pelestarian Lingkungan (43)
+            </button>
+            <button type="button" class="seg-btn" data-pack="dakwah">
+              Dakwah (30)
+            </button>
+            <button type="button" class="seg-btn" data-pack="semua">
+              Semua Soal (103)
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>2. Pilih Mode Pengerjaan</label>
+          <div class="segmented cols-3" id="modeSelector">
+            <button type="button" class="seg-btn active" data-mode="practice">
+              📖 Mode Latihan
+            </button>
+            <button type="button" class="seg-btn" data-mode="exam">
+              📝 Simulasi (120m)
+            </button>
+            <button type="button" class="seg-btn" data-mode="ilmu">
+              🧠 Mode Ilmu
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mode-desc">
+        <div id="modeInfoText">
+          <strong>Mode Latihan:</strong> Kerjakan per soal, tandai <em>Ragu-ragu</em> bila perlu, dan tekan <em>Periksa Jawaban</em> untuk melihat kunci & pembahasan.
+        </div>
+        <div class="stats-bar" id="statsBar">
+          <span class="stat-chip">Terjawab: <strong id="statAnswered">0</strong>/<strong id="statTotal">30</strong></span>
+          <span class="stat-chip">Ragu-ragu: <strong id="statDoubt">0</strong></span>
+          <span class="stat-chip" id="statPracticeScore">Benar: <strong id="statCorrect">0</strong> | Salah: <strong id="statWrong">0</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam Result Banner (Shown after submitting Exam Mode) -->
+    <section id="examResultCard" class="result-card">
+      <div class="result-header">
+        <div>
+          <h2 id="resultTitle">Hasil Simulasi Ujian — Pola Hidup Sederhana</h2>
+          <p id="resultSubtitle" style="color: var(--text-muted); font-size: 0.88rem;">
+            Gunakan tombol <strong>Sebelumnya / Selanjutnya</strong> atau nomor soal di samping untuk meninjau kunci jawaban & pembahasan tiap nomor.
+          </p>
+        </div>
+        <div class="score-circle">
+          <div class="score-num" id="finalScore">0</div>
+          <div class="score-label">Nilai Akhir</div>
+        </div>
+      </div>
+      <div class="result-metrics">
+        <div class="metric-box">
+          <span>Jawaban Benar</span>
+          <strong style="color: var(--success);" id="resCorrect">0</strong>
+        </div>
+        <div class="metric-box">
+          <span>Jawaban Salah</span>
+          <strong style="color: var(--danger);" id="resWrong">0</strong>
+        </div>
+        <div class="metric-box">
+          <span>Tidak Dijawab</span>
+          <strong style="color: var(--warning);" id="resUnanswered">0</strong>
+        </div>
+        <div class="metric-box">
+          <span>Waktu Pengerjaan</span>
+          <strong id="resTimeUsed">00:00</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single-Question Workspace -->
+    <div class="workspace">
+      <div>
+        <article id="questionCard" class="q-card">
+          <div class="q-header">
+            <div class="q-header-left">
+              <span class="q-num" id="qNumLabel">Soal 1 dari 30</span>
+              <span class="q-topic-tag" id="qTopicTag">Pola Hidup Sederhana</span>
+              <span class="q-doubt-tag" id="qDoubtTag">🚩 Ragu-ragu</span>
+            </div>
+            <span class="q-status-badge" id="qStatusBadge"></span>
+          </div>
+
+          <div id="qArabicBlock" class="arabic-block"></div>
+          <div id="qPromptBlock" class="q-prompt"></div>
+          <div id="qOptionsList" class="options-list"></div>
+
+          <!-- Explanation Box -->
+          <div id="qExplanationBox" class="explanation-box">
+            <div class="explanation-title" id="qExplanationTitle"></div>
+            <div id="qExplanationBody"></div>
+          </div>
+
+          <!-- CBT Navigation Footer -->
+          <div class="cbt-nav-bar">
+            <button id="prevBtn" type="button" class="btn">← Sebelumnya</button>
+
+            <div class="cbt-nav-center">
+              <button id="doubtBtn" type="button" class="btn btn-doubt">🚩 Ragu-ragu</button>
+              <button id="checkBtn" type="button" class="btn btn-primary">✔ Periksa Jawaban</button>
+            </div>
+
+            <button id="nextBtn" type="button" class="btn btn-primary">Selanjutnya →</button>
+          </div>
+        </article>
+        <div class="shortcut-hint">
+          Pintasan keyboard: <strong>← / →</strong> pindah soal • <strong>A–E</strong> pilih jawaban • <strong>R</strong> ragu-ragu • <strong>Enter</strong> periksa jawaban
+        </div>
+      </div>
+
+      <!-- Sidebar Question Grid -->
+      <aside class="sidebar-nav">
+        <h3>Navigasi Nomor Soal</h3>
+        <div id="navGrid" class="nav-grid"></div>
+        <div class="nav-legend">
+          <div class="legend-row"><span class="swatch" style="background: var(--surface-alt); border: 1px solid var(--border);"></span> Belum dijawab</div>
+          <div class="legend-row"><span class="swatch" style="background: var(--primary);"></span> Terjawab</div>
+          <div class="legend-row"><span class="swatch" style="background: var(--warning-solid);"></span> Ragu-ragu</div>
+          <div class="legend-row"><span class="swatch" style="background: var(--accent);"></span> Aktif / Ilmu</div>
+          <div class="legend-row"><span class="swatch" style="background: var(--success);"></span> Benar</div>
+          <div class="legend-row"><span class="swatch" style="background: var(--danger);"></span> Salah</div>
+        </div>
+        <div id="submitExamWrapper" class="submit-exam-wrapper">
+          <button id="submitExamBtn" type="button" class="btn btn-success w-full">
+            ✔ Submit Ujian & Lihat Nilai
+          </button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const BASE_PACKS = {
+      sederhana: {
+        title: "Pola Hidup Sederhana",
+        questions: [
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "وَالَّذِينَ إِذَا أَنْفَقُوا لَمْ يُسْرِفُوا وَلَمْ يَقْتُرُوا وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا",
+            prompt: "Pernyataan yang paling sesuai dengan ayat di atas adalah ....",
+            options: [
+              "Tidak ada patokan jumlah tertentu dalam berinfak",
+              "Berinfak terbaik adalah dengan memberikan yang terbaik dan paling disukai",
+              "Dalam berinfak, hendaknya tidak berlebihan dan tidak pelit",
+              "Pada saat kesulitan adalah ujian dalam mengeluarkan infak",
+              "Infak tidak mengenal batas, kaya atau miskin, saat muda atau saat berusia lanjut"
+            ],
+            answer: 2,
+            explanation: "QS. Al-Furqan ayat 67 menjelaskan ciri hamba Allah yang saleh ('Ibadurrahman): apabila membelanjakan (harta), mereka tidak berlebihan (lam yusrifu) dan tidak kikir (lam yaqturu), melainkan berada di tengah-tengah (qawama) secara seimbang."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "",
+            prompt: "Larangan dalam kata <span class='arabic-inline'>لَمْ يُسْرِفُوا</span> adalah ....",
+            options: [
+              "Berlebih-lebihan",
+              "Terlalu menahan (pelit)",
+              "Memberi sekedarnya",
+              "Mengharap pujian",
+              "Mendapat balasan"
+            ],
+            answer: 0,
+            explanation: "Kata 'lam yusrifu' (لَمْ يُسْرِفُوا) berasal dari akar kata israf yang berarti melampaui batas atau berlebih-lebihan dalam membelanjakan harta."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "",
+            prompt: "Perintah yang terkandung dalam <span class='arabic-inline'>وَلَمْ يَقْتُرُوا</span> adalah ....",
+            options: [
+              "Jangan berlebihan",
+              "Jangan sembarangan",
+              "Jangan berhitung",
+              "Jangan pelit (kikir)",
+              "Jangan menyebut"
+            ],
+            answer: 3,
+            explanation: "Kata 'lam yaqturu' (لَمْ يَقْتُرُوا) berasal dari kata qatr yang bermakna menyempitkan nafkah, kikir, atau pelit."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "",
+            prompt: "Makna <span class='arabic-inline'>وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا</span> adalah ....",
+            options: [
+              "Tidak murah dan tidak banyak",
+              "Sedekah mahal dan bermerek",
+              "Memberi barang yang disukai",
+              "Memberi kepada yang butuh",
+              "Tidak pelit dan tidak berlebihan"
+            ],
+            answer: 4,
+            explanation: "Lafal 'qawama' (قَوَامًا) berarti adil, pertengahan, dan proporsional—yakni sikap seimbang antara tidak pelit dan tidak berlebihan."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "وَآتِ ذَا الْقُرْبَىٰ حَقَّهُ وَالْمِسْكِينَ وَابْنَ السَّبِيلِ <u>وَلَا تُبَذِّرْ تَبْذِيرًا</u>",
+            prompt: "Maksud kalimat bergaris bawah ayat tersebut adalah ....",
+            options: [
+              "Allah menyukai hamba shalih",
+              "Berlebihan adalah laku syaitan",
+              "Perintah bersikap sederhana",
+              "Kikir menghinakan seseorang",
+              "Mubadzir sebab penyesalan"
+            ],
+            answer: 2,
+            explanation: "Potongan QS. Al-Isra' ayat 26 'wala tubadzdzir tabdzira' melarang perilaku boros/mubazir, yang secara substansial merupakan perintah untuk hidup bersahaja dan sederhana."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "",
+            prompt: "Maksud <span class='arabic-inline'>وَآتِ ذَا الْقُرْبَىٰ حَقَّهُ</span> adalah ....",
+            options: [
+              "Mendatangi undangan walimahan",
+              "Mengurus dan memelihara orang tua",
+              "Memberi hak para pengguna jalan",
+              "Memberi sedekah kepada kerabat",
+              "Memprioritaskan orang tercinta"
+            ],
+            answer: 3,
+            explanation: "'Dzal qurba' (ذَا الْقُرْبَىٰ) berarti kaum kerabat atau sanak famili. Ayat ini memerintahkan untuk menunaikan hak kerabat berupa silaturahmi, bantuan, dan sedekah."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "وَلَا تَجْعَلْ <u>يَدَكَ مَغْلُولَةً إِلَىٰ عُنُقِكَ</u> وَلَا تَبْسُطْهَا كُلَّ الْبَسْطِ فَتَقْعُدَ مَلُومًا مَحْسُورًا",
+            prompt: "Perilaku dimaksud pada kalimat bergaris bawah adalah ....",
+            options: [
+              "Berlebihan",
+              "Tersandera",
+              "Pelit / kikir",
+              "Gantung diri",
+              "Terbelit hutang"
+            ],
+            answer: 2,
+            explanation: "Ungkapan 'tangan terbelenggu pada leher' (يَدَكَ مَغْلُولَةً إِلَىٰ عُنُقِكَ) dalam QS. Al-Isra' ayat 29 merupakan kiasan untuk sifat sangat kikir atau pelit."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "",
+            prompt: "Makna <span class='arabic-inline'>وَلَا تَبْسُطْهَا كُلَّ الْبَسْطِ</span> adalah ....",
+            options: [
+              "Perintah berperilaku sopan",
+              "Larangan menahan harta",
+              "Larangan culas dalam niaga",
+              "Boleh mengumpulkan harta",
+              "Larangan berlebih-lebihan"
+            ],
+            answer: 4,
+            explanation: "'Wala tabsuthha kullal basth' berarti janganlah engkau terlalu mengulurkan tanganmu (memboroskan harta secara berlebihan tanpa perhitungan)."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "وَلَا تَجْعَلْ يَدَكَ مَغْلُولَةً إِلَىٰ عُنُقِكَ وَلَا تَبْسُطْهَا كُلَّ الْبَسْطِ فَتَقْعُدَ مَلُومًا مَحْسُورًا",
+            prompt: "Menurut ayat tersebut, akibat perilaku pelit dan berlebih-lebihan adalah ....",
+            options: [
+              "Penolakan dari masyarakat",
+              "Tercela dan penyesalan",
+              "Ancaman adzab dari Allah",
+              "Kesengsaraan hidup di dunia",
+              "Kegelapan di alam akhirat"
+            ],
+            answer: 1,
+            explanation: "Kata 'maluman' (مَلُومًا) bermakna tercela (karena kikir) dan 'mahsura' (مَحْسُورًا) bermakna menyesal atau kehabisan harta (karena boros)."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "إِنَّ رَبَّكَ <u>يَبْسُطُ الرِّزْقَ لِمَنْ يَشَاءُ وَيَقْدِرُ</u> ۚ إِنَّهُ كَانَ بِعِبَادِهِ خَبِيرًا بَصِيرًا",
+            prompt: "Maksud kalimat bergaris bawah adalah ....",
+            options: [
+              "Allah berkuasa atas rejeki seseorang",
+              "Allah memberi keleluasaan manusia",
+              "Allah menyempitkan rejeki seseorang",
+              "Kemuliaan seseorang karena taat Allah",
+              "Hanya kepada Allah manusia bergantung"
+            ],
+            answer: 0,
+            explanation: "QS. Al-Isra' ayat 30 menegaskan bahwa Allah sepenuhnya berkuasa melapangkan maupun membatasi kadar rezeki bagi siapa saja yang dikehendaki-Nya."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "",
+            prompt: "Arti yang tepat <span class='arabic-inline'>يَبْسُطُ الرِّزْقَ وَيَقْدِرُ</span> adalah ....",
+            options: [
+              "Meluaskan rejeki dan menyempitkannya",
+              "Menganugerahkan berkah dan bencana",
+              "Memberi pengharapan dan ancaman",
+              "Menghamparkan dan mencukupkan rejeki",
+              "Rejeki di dunia dan rejeki di hari akhirat"
+            ],
+            answer: 3,
+            explanation: "'Yabsuthu' bermakna membentangkan/menghamparkan dan 'yaqdiru' bermakna menentukan ukuran/mencukupkan rezeki sesuai hikmah dan pengetahuan Allah atas hamba-Nya."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "إِنَّهُ كَانَ بِعِبَادِهِ خَبِيرًا بَصِيرًا",
+            prompt: "Pernyataan yang paling sesuai dengan isi ayat ....",
+            options: [
+              "Allah memberi rejeki seseorang sesuai kadar",
+              "Allah Maha Mengetahui potensi hamba-Nya",
+              "Manusia berpotensi berlimpahan rejeki",
+              "Tidak ada yang menghindar dari rejeki Allah",
+              "Tidak ada yang tidak mungkin bagi Allah"
+            ],
+            answer: 1,
+            explanation: "Sifat 'Khabiran Bashira' (Maha Mengetahui lagi Maha Melihat) menunjukkan Allah mengetahui kondisi, kebutuhan, dan potensi setiap hamba-Nya dalam menerima amanah rezeki."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "<u>فَخَرَجَ عَلَىٰ قَوْمِهِ فِي زِينَتِهِ</u> ۖ قَالَ الَّذِينَ يُرِيدُونَ الْحَيَاةَ الدُّنْيَا يَا لَيْتَ لَنَا مِثْلَ مَا أُوتِيَ قَارُونُ إِنَّهُ لَذُو حَظٍّ عَظِيمٍ",
+            prompt: "Makna kalimat bergaris bawah ayat tersebut adalah ....",
+            options: [
+              "Qarun ditenggelamkan dalam bumi",
+              "Qarun mendapat teguran dari Allah",
+              "Qarun mengingkari membayar zakat",
+              "Qarun lari dari tanggungjawab agama",
+              "Qarun memamerkan kemegahannya"
+            ],
+            answer: 4,
+            explanation: "Dalam QS. Al-Qashash ayat 79, 'fakharaja 'ala qaumihi fi zinatihi' menceritakan Qarun yang keluar di hadapan kaumnya dengan penuh kemegahan dan perhiasan untuk pamer kekayaan."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "",
+            prompt: "Pernyataan yang terkait dengan <span class='arabic-inline'>يَا لَيْتَ</span> adalah ....",
+            options: [
+              "Pengharapan akan suatu kemungkinan",
+              "Keinginan yang kemungkinan terjadi",
+              "Sesuatu yang tidak mungkin terjadi",
+              "Ketidakmungkinan terjadi di masa lalu",
+              "Cita-cita atau keinginan yang besar"
+            ],
+            answer: 2,
+            explanation: "Dalam kaidah bahasa Arab, 'laita' (لَيْتَ) adalah huruf tamanni yang digunakan untuk menyatakan angan-angan terhadap sesuatu yang mustahil atau sangat sulit terwujud."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "",
+            prompt: "Arti <span class='arabic-inline'>إِنَّهُ لَذُو حَظٍّ عَظِيمٍ</span> adalah ....",
+            options: [
+              "Keberuntungan yang besar",
+              "Pahala yang tidak terhingga",
+              "Balasan amal yang luar biasa",
+              "Perjuangan yang tiada henti",
+              "Anugerah yang tidak ternilai"
+            ],
+            answer: 0,
+            explanation: "'Hadzdzin 'adzim' (حَظٍّ عَظِيمٍ) berarti bagian atau keberuntungan duniawi yang sangat besar menurut pandangan orang-orang yang silau oleh harta."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "",
+            prompt: "Maksud <span class='arabic-inline'>يَا لَيْتَ لَنَا مِثْلَ مَا أُوتِيَ قَارُونُ</span> adalah ....",
+            options: [
+              "Hukuman untuk Qarun yang durhaka",
+              "Balasan bagi orang-orang yang kufur nikmat",
+              "Keinginan orang, andai seberuntung Qarun",
+              "Ancaman untuk penentang para nabi",
+              "Kecelakaan Qarun dan pengikutnya"
+            ],
+            answer: 2,
+            explanation: "Kalimat ini adalah ucapan orang-orang yang menginginkan kehidupan dunia: 'Aduhai kiranya kita mempunyai harta kekayaan seperti yang telah diberikan kepada Qarun.'"
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "وَقَالَ الَّذِينَ أُوتُوا الْعِلْمَ وَيْلَكُمْ ثَوَابُ اللَّهِ خَيْرٌ لِمَنْ آمَنَ وَعَمِلَ صَالِحًا وَلَا يُلَقَّاهَا إِلَّا الصَّابِرُونَ",
+            prompt: "Kandungan ayat tersebut adalah ....",
+            options: [
+              "Respon orang terhadap gaya hidup Qarun",
+              "Nasihat orang bijak, agar tidak terbuai dunia",
+              "Perilaku orang-orang shalih di jaman Qarun",
+              "Masyarakat menginginkan seperti Qarun",
+              "Qarun tidak mengindahkan nasihat nabi"
+            ],
+            answer: 1,
+            explanation: "QS. Al-Qashash ayat 80 menampilkan nasihat orang-orang berilmu dan bijak agar masyarakat tidak terbuai kemewahan duniawi Qarun karena pahala Allah jauh lebih baik."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "",
+            prompt: "Arti <span class='arabic-inline'>ثَوَابُ اللَّهِ خَيْرٌ</span> adalah ....",
+            options: [
+              "Pahala Allah lebih baik",
+              "Tujuan ibadah adalah pahala",
+              "Balasan sebanding dengan amal",
+              "Setiap perbuatan menuai hasilnya",
+              "Pahala dan balasan pasti ada"
+            ],
+            answer: 0,
+            explanation: "'Tsawabullahi khair' (ثَوَابُ اللَّهِ خَيْرٌ) secara harfiah berarti 'pahala Allah itu lebih baik' daripada gemerlap kekayaan dunia."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "",
+            prompt: "Arti kata <span class='arabic-inline'>وَيْلَكُمْ</span> adalah ....",
+            options: [
+              "Beruntungnya dikau",
+              "Betapa ruginya kau",
+              "Celakalah kalian",
+              "Allah menyertaimu",
+              "Berbahagialah kamu"
+            ],
+            answer: 2,
+            explanation: "Kata 'wailakum' (وَيْلَكُمْ) merupakan ungkapan peringatan keras yang berarti 'Celakalah kalian!'."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "فَخَسَفْنَا بِهِ وَبِدَارِهِ الْأَرْضَ فَمَا كَانَ لَهُ مِنْ فِئَةٍ يَنْصُرُونَهُ مِنْ دُونِ اللَّهِ <u>وَمَا كَانَ مِنَ الْمُنْتَصِرِينَ</u>",
+            prompt: "Maksud kalimat bergaris bawah adalah ....",
+            options: [
+              "Beruntungnya yang mendapat harta Qarun",
+              "Hanya Allah yang mampu menolong",
+              "Tidak seorangpun menolong Qarun",
+              "Qarun berjalan dengan congkak",
+              "Qarun tidak bisa tertolong"
+            ],
+            answer: 4,
+            explanation: "'Wama kana minal muntashirin' (QS. Al-Qashash: 81) bermakna Qarun sendiri tidak mampu membela atau menyelamatkan dirinya dari azab Allah."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "",
+            prompt: "Arti <span class='arabic-inline'>فَخَسَفْنَا بِهِ وَبِدَارِهِ</span> adalah ....",
+            options: [
+              "Maka barang siapa mengingkari, celakalah",
+              "Maka rumah beserta dirinya hancur binasa",
+              "Maka siapapun pengikutnya tiada berguna",
+              "Maka Kami benamkan Qarun dan hartanya",
+              "Maka tidak satupun berani menyelamatkan"
+            ],
+            answer: 3,
+            explanation: "'Fakhasafna bihi wabidarihil ardh' berarti 'Maka Kami benamkan dia (Qarun) bersama rumah dan harta bendanya ke dalam bumi.'"
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "",
+            prompt: "Maksud <span class='arabic-inline'>فَمَا كَانَ لَهُ مِنْ فِئَةٍ يَنْصُرُونَهُ</span> adalah ....",
+            options: [
+              "Semua binasa kecuali atas kehendak Allah",
+              "Kelompok manapun tidak mampu bertahan",
+              "Tidak seorangpun mampu menolongnya",
+              "Tidak satupun kelompok yang selamat",
+              "Semua kelompok mendapat perhatian"
+            ],
+            answer: 2,
+            explanation: "Tidak ada satu golongan pun ('min fi'atin') yang dapat menolong Qarun selain Allah ketika azab tersebut datang menimpanya."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "",
+            prompt: "Arti <span class='arabic-inline'>تَمَنَّوْا</span> adalah ....",
+            options: [
+              "Terkubur dalam bumi",
+              "Merebut perhatian",
+              "Mereka bermimpi",
+              "Menjalankan usaha",
+              "Berkeinginan keras"
+            ],
+            answer: 2,
+            explanation: "Dalam QS. Al-Qashash ayat 82 ('wa ashbahal ladzina tamannau makanahu bil amsi'), kata 'tamannau' menggambarkan orang-orang yang kemarin berangan-angan atau bermimpi berada di posisi Qarun."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "",
+            prompt: "Maksud <span class='arabic-inline'>لَوْلَا أَنْ مَنَّ اللَّهُ عَلَيْنَا</span> adalah ....",
+            options: [
+              "Ancaman Allah pada setiap perbuatan",
+              "Allah memberi hukuman kepadanya",
+              "Balasan yang akan diberikan Allah",
+              "Allah telah menyelamatkan mereka",
+              "Keinginan manusia untuk menjadi kaya"
+            ],
+            answer: 3,
+            explanation: "'Laula an mannallahu 'alaina' berarti 'Sekiranya Allah tidak melimpahkan karunia-Nya (menyelamatkan) kepada kita, tentu Dia telah membenamkan kita pula.'"
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ ۝ فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ ۝ وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ ۝ فَوَيْلٌ لِلْمُصَلِّينَ ۝ الَّذِينَ هُمْ عَنْ صَلَاتِهِمْ <u>سَاهُونَ</u> ۝ الَّذِينَ هُمْ يُرَاءُونَ ۝ وَيَمْنَعُونَ الْمَاعُونَ",
+            prompt: "Maksud dalam kata bergaris bawah adalah ....",
+            options: [
+              "Terlambat shalat",
+              "Shalat saat sadar",
+              "Shalat tanpa ilmu",
+              "Lalai dalam shalat",
+              "Shalat saat sekarat"
+            ],
+            answer: 3,
+            explanation: "Kata 'sahun' (سَاهُونَ) pada QS. Al-Ma'un ayat 5 berarti orang-orang yang lalai terhadap salatnya (baik melalaikan waktu maupun hakikat salat)."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "",
+            prompt: "Maksud <span class='arabic-inline'>فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ</span> adalah ....",
+            options: [
+              "Menelantarkan anak yatim",
+              "Memanfaatkan anak yatim",
+              "Memelihara anak yatim",
+              "Menghardik anak yatim",
+              "Mengasuh anak yatim"
+            ],
+            answer: 3,
+            explanation: "Kata 'yadu''ul yatim' (يَدُعُّ الْيَتِيمَ) pada QS. Al-Ma'un ayat 2 bermakna mendorong, menyia-nyiakan, dan menghardik anak yatim secara kasar."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "مَا مَلَأَ آدَمِيٌّ وِعَاءً شَرًّا مِنْ بَطْنٍ بِحَسْبِ ابْنِ آدَمَ أُكُلَاتٌ يُقِمْنَ صُلْبَهُ، فَإِنْ كَانَ لَا مَحَالَةَ فَثُلُثٌ لِطَعَامِهِ وَثُلُثٌ لِشَرَابِهِ وَثُلُثٌ لِنَفَسِهِ",
+            prompt: "Kandungan pokok hadits tersebut adalah ....",
+            options: [
+              "Menyantuni dlu'afa'",
+              "Menjaga lingkungan",
+              "Makanan yang halal",
+              "Mencegah mudlarat",
+              "Perilaku sederhana"
+            ],
+            answer: 4,
+            explanation: "Hadis riwayat Tirmidzi dari Miqdam bin Ma'dikarib ini mengajarkan pola hidup sederhana dan tidak berlebihan dalam makan dan minum (membagi kapasitas perut menjadi tiga bagian)."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "",
+            prompt: "Arti <span class='arabic-inline'>ثُلُثٌ لِطَعَامِهِ وَثُلُثٌ لِشَرَابِهِ وَثُلُثٌ لِنَفَسِهِ</span> adalah ....",
+            options: [
+              "Ketiga-tiganya bermanfaat, ketiga-tiganya penting dan ketiga-tiganya wajib",
+              "Dalam sehari, tiga kali makan, tiga kali minum dan tiga kali bernafas",
+              "Tiga alam, tiga dunia dan tiga kesempatan",
+              "Sepertiga untuk makanan, sepertiga untuk air dan sepertiga untuk nafas",
+              "Bertiga dalam beramal, bertiga dalam shalat, bertiga dalam kemashlahatan"
+            ],
+            answer: 3,
+            explanation: "'Tsulutsun litha'amihi wa tsulutsun lisyarabihi wa tsulutsun linafasihi' berarti sepertiga ruang perut untuk makanan, sepertiga untuk minuman, dan sepertiga untuk udara (bernapas)."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "اليَدُ العُلْيَا خَيْرٌ مِنَ اليَدِ السُّفْلَى، وَابْدَأْ بِمَنْ تَعُولُ، وَخَيْرُ الصَّدَقَةِ عَنْ ظَهْرِ غِنًى، وَمَنْ يَسْتَعْفِفْ يُعِفَّهُ اللَّهُ، وَمَنْ يَسْتَغْنِ يُغْنِهِ اللَّهُ",
+            prompt: "Pernyataan yang sesuai dengan hadits adalah ....",
+            options: [
+              "Tangan yang panjang lebih efektif dan berguna daripada yang pendek",
+              "Keikhlasan dalam memberi adalah faktor paling penting sedekah",
+              "Memberi jangan tanggung-tanggung, yang terbaik dan terbanyak",
+              "Meski memberi, tetap memperhatikan keberlangsungan diri dan keluarga",
+              "Lebih baik memberi daripada meminta"
+            ],
+            answer: 4,
+            explanation: "Sabda Nabi 'Al-yadul 'ulya khairun minal yadis sufla' (HR. Bukhari) menegaskan bahwa tangan di atas (memberi) lebih baik daripada tangan di bawah (meminta)."
+          },
+          {
+            topic: "Pola Hidup Sederhana",
+            arabic: "أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ مَرَّ بِسَعْدٍ، وَهُوَ يَتَوَضَّأُ، فَقَالَ مَا هَٰذَا السَّرَفُ فَقَالَ أَفِي الْوُضُوءِ إِسْرَافٌ، قَالَ نَعَمْ، وَإِنْ كُنْتَ عَلَى نَهَرٍ جَارٍ",
+            prompt: "Kandungan pokok hadits tersebut adalah ....",
+            options: [
+              "Wudlu adalah syarat shalat",
+              "Beribadah sebaik mungkin",
+              "Tatacara wudlu yang baik",
+              "Larangan berlebih-lebihan",
+              "Prinsip efisien dalam ibadah"
+            ],
+            answer: 3,
+            explanation: "Hadis riwayat Ibnu Majah tentang teguran Nabi kepada Sa'ad yang boros air saat wudu menegaskan larangan berlebih-lebihan (israf), meskipun berada di sungai yang mengalir."
+          }
+        ]
+      },
+
+      lingkungan: {
+        title: "Pelestarian Lingkungan",
+        questions: [
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "ظَهَرَ الْفَسَادُ فِي الْبَرِّ وَالْبَحْرِ بِمَا كَسَبَتْ أَيْدِي النَّاسِ لِيُذِيقَهُمْ بَعْضَ الَّذِي عَمِلُوا لَعَلَّهُمْ يَرْجِعُونَ",
+            prompt: "Pernyataan sesuai dengan ayat ini adalah ....",
+            options: [
+              "Laut dan daratan agar dimakmurkan manusia",
+              "Pencemaran lingkungan akan membahayakan",
+              "Kerusakan di bumi akibat perbuatan manusia",
+              "Daratan, lautan adalah anugerah dari Allah",
+              "Kerusakan ekosistem sangat mengkhawatirkan"
+            ],
+            answer: 2,
+            explanation: "QS. Ar-Rum ayat 41 secara tegas menyatakan bahwa kerusakan di daratan dan lautan terjadi disebabkan oleh ulah perbuatan tangan manusia sendiri."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "ظَهَرَ الْفَسَادُ فِي الْبَرِّ وَالْبَحْرِ بِمَا كَسَبَتْ أَيْدِي النَّاسِ لِيُذِيقَهُمْ بَعْضَ الَّذِي عَمِلُوا لَعَلَّهُمْ يَرْجِعُونَ",
+            prompt: "Maksud <span class='arabic-inline'>لِيُذِيقَهُمْ</span> adalah ....",
+            options: [
+              "Allah membuat manusia menerima dampak",
+              "peringatan Allah bagi perusak lingkungan",
+              "agar manusia menjelaskan akibat mereka",
+              "Allah menimpakan musibah sesuai kekuatan",
+              "manusia serakah merusak alam lingkungan"
+            ],
+            answer: 0,
+            explanation: "Kata 'liyudziqahum' (لِيُذِيقَهُمْ) berarti 'supaya Allah merasakan kepada mereka' sebagian dampak buruk dari kerusakan yang telah mereka perbuat."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "ظَهَرَ الْفَسَادُ فِي الْبَرِّ وَالْبَحْرِ بِمَا كَسَبَتْ أَيْدِي النَّاسِ لِيُذِيقَهُمْ بَعْضَ الَّذِي عَمِلُوا لَعَلَّهُمْ يَرْجِعُونَ",
+            prompt: "Tujuan Allah menimpakan sebagian akibat dari perbuatan mereka adalah ....",
+            options: [
+              "agar kita merasakan akibat laku kita",
+              "menjadikan pelajaran untuk manusia",
+              "mengetahui perasaan makhluk lain",
+              "agar manusia kembali ke jalan Allah",
+              "menghindari hal yang sama terulang"
+            ],
+            answer: 3,
+            explanation: "Akhir ayat 'la'allahum yarji'un' (لَعَلَّهُمْ يَرْجِعُونَ) menjelaskan tujuannya: agar manusia sadar, bertobat, dan kembali ke jalan yang benar."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "قُلْ سِيرُوا فِي الْأَرْضِ فَانْظُرُوا كَيْفَ كَانَ عَاقِبَةُ الَّذِينَ مِنْ قَبْلُ ۚ كَانَ أَكْثَرُهُمْ مُشْرِكِينَ",
+            prompt: "Perintah yang terkandung dalam ayat ini adalah ....",
+            options: [
+              "berwisata dan berkelana mencari ilmu",
+              "mentauhidkan Allah, menghindari syirik",
+              "mencari ridla Allah dengan amal shalih",
+              "melihat bekas kesyirikan umat masa lalu",
+              "mengambil pelajaran umat terdahulu"
+            ],
+            answer: 4,
+            explanation: "QS. Ar-Rum ayat 42 memerintahkan manusia berjalan di muka bumi dan memperhatikan kesudahan umat terdahulu untuk mengambil pelajaran (ibrah)."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Arti <span class='arabic-inline'>كَانَ أَكْثَرُهُمْ مُشْرِكِينَ</span> adalah ....",
+            options: [
+              "banyak yang tidak tahu agama",
+              "sering keliru memahami Islam",
+              "mayoritas menyekutukan Allah",
+              "sebagian besar mereka sekutu",
+              "adzab yang besar untuk musyrik"
+            ],
+            answer: 2,
+            explanation: "'Kana aktsaruhum musyrikin' berarti kebanyakan dari umat terdahulu yang binasa itu adalah orang-orang yang menyekutukan Allah (musyrik)."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "وَلَا تُفْسِدُوا فِي الْأَرْضِ بَعْدَ إِصْلَاحِهَا وَادْعُوهُ خَوْفًا وَطَمَعًا ۚ إِنَّ رَحْمَتَ اللَّهِ قَرِيبٌ مِنَ الْمُحْسِنِينَ",
+            prompt: "Larangan yang terdapat dalam ayat ini adalah ....",
+            options: [
+              "membuat kerusuhan sosial",
+              "melanggar perintah Allah swt",
+              "mencela, menghina sesama",
+              "membuat kerusakan di bumi",
+              "berlaku aniaya pada diri sendiri"
+            ],
+            answer: 3,
+            explanation: "Potongan 'wala tufsidu fil ardhi ba'da ishlahiha' (QS. Al-A'raf: 56) melarang manusia berbuat kerusakan di muka bumi setelah Allah memperbaikinya."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Maksud <span class='arabic-inline'>وَادْعُوهُ خَوْفًا وَطَمَعًا</span> adalah ....",
+            options: [
+              "sikap berdoa, cemas dan penuh harap",
+              "tidak serakah terhadap nikmat Allah",
+              "Allah pasti menjawab doa seseorang",
+              "larangan kehilangan harapan dari Allah",
+              "kecemasan berlebihan dilarang Islam"
+            ],
+            answer: 0,
+            explanation: "'Wad'uhu khaufan wa thama'a' memerintahkan agar kita berdoa kepada Allah dengan rasa takut (cemas akan murka-Nya) dan penuh harap (akan rahmat-Nya)."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Arti <span class='arabic-inline'>إِنَّ رَحْمَتَ اللَّهِ قَرِيبٌ مِنَ الْمُحْسِنِينَ</span> adalah ....",
+            options: [
+              "sesungguhnya rahmat Allah hanya diberikan kepada orang-orang muhsin",
+              "sungguh rahmat Allah dekat dengan orang-orang yang berbuat baik",
+              "rahmat Allah mendatangkan kedekatan kepada Allah",
+              "sungguh rahmat dan kebaikan Allah sangat dekat orang yang baik",
+              "sesungguhnya rahmat Allah dekat dengan mereka yang mendekat Allah"
+            ],
+            answer: 1,
+            explanation: "Terjemahan yang tepat dari 'Inna rahmatallahi qaribun minal muhsinin' adalah: sesungguhnya rahmat Allah amat dekat kepada orang-orang yang berbuat baik."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "وَهُوَ الَّذِي <u>يُرْسِلُ الرِّيَاحَ بُشْرًا بَيْنَ يَدَيْ رَحْمَتِهِ</u> ۖ حَتَّىٰ إِذَا أَقَلَّتْ سَحَابًا ثِقَالًا سُقْنَاهُ لِبَلَدٍ مَيِّتٍ فَأَنْزَلْنَا بِهِ الْمَاءَ فَأَخْرَجْنَا بِهِ مِنْ كُلِّ الثَّمَرَاتِ ۚ كَذَٰلِكَ نُخْرِجُ الْمَوْتَىٰ لَعَلَّكُمْ تَذَكَّرُونَ",
+            prompt: "Maksud kalimat bergaris bawah ayat ini adalah ....",
+            options: [
+              "Allah menghembuskan angin rahmat",
+              "rahmat Allah sering didahului oleh angin",
+              "angin dan hujan adalah rahmat Allah",
+              "manfaat sumber daya tak terbaharukan",
+              "angin jadi tanda akan datang rahmat Allah"
+            ],
+            answer: 4,
+            explanation: "QS. Al-A'raf ayat 57 menjelaskan bahwa Allah meniupkan angin sebagai pembawa kabar gembira (tanda) sebelum kedatangan rahmat-Nya berupa hujan."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "حَتَّىٰ إِذَا أَقَلَّتْ سَحَابًا ثِقَالًا سُقْنَاهُ لِبَلَدٍ مَيِّتٍ فَأَنْزَلْنَا بِهِ الْمَاءَ",
+            prompt: "Maksud <span class='arabic-inline'>بِهِ</span> (yang diturunkan ke negeri tandus dalam ayat tersebut) adalah ....",
+            options: [
+              "angin beliung",
+              "petir",
+              "air hujan",
+              "halilintar",
+              "gelombang"
+            ],
+            answer: 2,
+            explanation: "Dalam rangkaian ayat ini, Allah menurunkan air hujan (الْمَاءَ) melalui awan mendung ke negeri yang tandus untuk menghidupkan tanah."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Maksud <span class='arabic-inline'>فَأَخْرَجْنَا بِهِ مِنْ كُلِّ الثَّمَرَاتِ</span> adalah ....",
+            options: [
+              "Allah mengalirkan air ke sungai-sungai",
+              "Allah menumbuhkan tanaman dari bebijian",
+              "Allah menumbuhkan tanaman dengan air hujan",
+              "air hujan bermanfaat untuk semua tetumbuhan",
+              "segala tetumbuhan adalah rahmat Allah"
+            ],
+            answer: 2,
+            explanation: "'Fa'akhrajna bihi min kullits tsamarat' berarti 'Lalu Kami tumbuhkan dengan air hujan itu berbagai macam buah-buahan/tanaman.'"
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Maksud <span class='arabic-inline'>كَذَٰلِكَ نُخْرِجُ الْمَوْتَىٰ لَعَلَّكُمْ تَذَكَّرُونَ</span> adalah ....",
+            options: [
+              "Seperti mayat yang akan dibangkitkan kelak di hari akhir",
+              "Kebanyakan manusia mengingkari adanya hari kebangkitan",
+              "Tidak sulit bagi Allah untuk menciptakan manusia dari ketiadaan",
+              "Hendaknya manusia mengambil pelajaran dari kelahiran dan kematian",
+              "Allah membangkitkan manusia dari kubur seperti menumbuhkan tanaman"
+            ],
+            answer: 4,
+            explanation: "'Kadzalika nukhrijul mauta' mengumpamakan cara Allah membangkitkan manusia dari alam kubur pada hari kiamat seperti menumbuhkan kembali tanaman dari tanah yang tandus setelah disiram air hujan."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "وَالْبَلَدُ الطَّيِّبُ يَخْرُجُ نَبَاتُهُ بِإِذْنِ رَبِّهِ ۖ وَالَّذِي خَبُثَ لَا يَخْرُجُ إِلَّا نَكِدًا ۚ <u>كَذَٰلِكَ نُصَرِّفُ الْآيَاتِ</u> لِقَوْمٍ يَشْكُرُونَ",
+            prompt: "Maksud kalimat bergaris bawah adalah ....",
+            options: [
+              "hujan adalah tanda Allah mengasihi manusia",
+              "Allah mengulang-ulang tanda kebesaran-Nya",
+              "tanda kekuasaan Allah terdapat di semesta",
+              "tanda syukur adalah memelihara bumi",
+              "Allah memperjalankan awan di atas bumi"
+            ],
+            answer: 1,
+            explanation: "'Kadzalika nusharriful ayat' (QS. Al-A'raf: 58) berarti 'Demikianlah Kami mengulang-ulang (menjelaskan berulang kali) tanda-tanda kebesaran Kami.'"
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Maksud <span class='arabic-inline'>وَالْبَلَدُ الطَّيِّبُ يَخْرُجُ نَبَاتُهُ</span> adalah ....",
+            options: [
+              "tumbuh tanaman di atas bumi yang subur",
+              "bumi menjadi ladang untuk ditanami pohon",
+              "kuasa dari Allah untuk memakmurkan bumi",
+              "Allah mengatur hidup dan mati makhluk-Nya",
+              "Allah menciptakan bermacam-macam tanah"
+            ],
+            answer: 0,
+            explanation: "'Al-baladuth thayyibu' berarti tanah yang baik/subur, yang darinya tumbuh tanaman dengan subur atas izin Allah."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Ayat <span class='arabic-inline'>وَالَّذِي خَبُثَ لَا يَخْرُجُ إِلَّا نَكِدًا</span> gambaran ....",
+            options: [
+              "gunung meletus",
+              "padang sahara",
+              "samudra luas",
+              "tanah gersang",
+              "air berlimpah"
+            ],
+            answer: 3,
+            explanation: "Tanah yang tidak subur atau gersang ('alladzi khabutsa') hanya menumbuhkan tanaman secara merana dan serba kekurangan ('nakida')."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "وَالْبَلَدُ الطَّيِّبُ يَخْرُجُ نَبَاتُهُ بِإِذْنِ رَبِّهِ ۖ وَالَّذِي خَبُثَ لَا يَخْرُجُ إِلَّا نَكِدًا ۚ كَذَٰلِكَ نُصَرِّفُ الْآيَاتِ لِقَوْمٍ يَشْكُرُونَ",
+            prompt: "Dalam ayat ini disebutkan bahwa Allah menumbuhkan tanaman dan menunjukkan kebesaran-Nya untuk ....",
+            options: [
+              "umat yang berakal sehat",
+              "umat yang mau bersyukur",
+              "para hamba-Nya yang taat",
+              "manusia yang berakal sehat",
+              "mereka yang berserah diri"
+            ],
+            answer: 1,
+            explanation: "Penutup ayat 'liqaumin yasykurun' menegaskan bahwa tanda-tanda kekuasaan Allah itu ditujukan bagi kaum yang mau bersyukur."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "<u>وَمَا خَلَقْنَا السَّمَاءَ وَالْأَرْضَ وَمَا بَيْنَهُمَا بَاطِلًا</u> ۚ ذَٰلِكَ ظَنُّ الَّذِينَ كَفَرُوا ۚ فَوَيْلٌ لِلَّذِينَ كَفَرُوا مِنَ النَّارِ",
+            prompt: "Pernyataan yang sesuai dengan kalimat bergaris bawah pada ayat ini adalah ....",
+            options: [
+              "Allah menciptakan tujuh langit satu bumi",
+              "langit, bumi memberi manfaat manusia",
+              "dimanapun langit dijunjung, bumi dipijak",
+              "penciptaan langit untuk mendukung bumi",
+              "penciptaan langit dan bumi tidak sia-sia"
+            ],
+            answer: 4,
+            explanation: "QS. Shad ayat 27 menegaskan bahwa Allah tidak menciptakan langit, bumi, dan segala sesuatu di antara keduanya secara sia-sia ('bathila')."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Maksud <span class='arabic-inline'>فَوَيْلٌ لِلَّذِينَ كَفَرُوا مِنَ النَّارِ</span> adalah ....",
+            options: [
+              "tipu daya yang dilakukan oleh orang kafir",
+              "kekafiran menutup pintu hidayah Allah",
+              "orang-orang kafir akan celaka di akhirat",
+              "mereka menyebut kafir padahal beriman",
+              "keimanan dan kekafiran dinilai oleh Allah"
+            ],
+            answer: 2,
+            explanation: "'Fawailun lilladzina kafaru minan nar' bermakna kecelakaan dan azab neraka di akhirat bagi orang-orang yang mengingkari kebenaran penciptaan Allah."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "أَلَمْ تَرَ إِلَىٰ رَبِّكَ كَيْفَ مَدَّ الظِّلَّ وَلَوْ شَاءَ لَجَعَلَهُ سَاكِنَّا ثُمَّ جَعَلْنَا الشَّمْسَ عَلَيْهِ دَلِيلًا",
+            prompt: "Pernyataan yang paling sesuai dengan ayat ini adalah ....",
+            options: [
+              "bayangan benda menjadi alat hitung waktu",
+              "bayangan bergerak dari pendek ke panjang",
+              "Allah mencipta sumber energi tak terbatas",
+              "matahari terbit di timur tenggelam di barat",
+              "alam adalah karya Allah Yang Mahasempurna"
+            ],
+            answer: 0,
+            explanation: "QS. Al-Furqan ayat 45 menjelaskan pergerakan bayangan akibat sinar matahari yang dijadikan penunjuk/alat ukur peredaran waktu oleh manusia."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Arti <span class='arabic-inline'>مَدَّ الظِّلَّ</span> adalah ....",
+            options: [
+              "memendekkan benda",
+              "menciptakan yang baru",
+              "memanjangkan bayangan",
+              "mengulangi penciptaan",
+              "memberi kekuasaan"
+            ],
+            answer: 2,
+            explanation: "'Maddadz dzilla' (مَدَّ الظِّلَّ) secara harfiah berarti memanjangkan bayang-bayang."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "ثُمَّ قَبَضْنَاهُ إِلَيْنَا قَبْضًا يَسِيرًا",
+            prompt: "Pernyataan yang paling sesuai dengan ayat ini adalah ....",
+            options: [
+              "Allah membuat bayangan setiap benda",
+              "Allah menarik bayangan secara perlahan",
+              "benda yang normal mempunyai bayangan",
+              "benda menjadi penanda putaran waktu",
+              "setiap tarikan nafas adalah karunia Allah"
+            ],
+            answer: 1,
+            explanation: "QS. Al-Furqan ayat 46 menjelaskan bahwa setelah bayangan memanjang, Allah menariknya (memendekkannya kembali) secara perlahan seiring naiknya matahari."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Arti <span class='arabic-inline'>قَبْضًا يَسِيرًا</span> adalah ....",
+            options: [
+              "tarikan yang perlahan-lahan",
+              "genggaman yang sangat",
+              "panjang pendek yang konstan",
+              "hembusan angin sepoi-sepoi",
+              "awan yang menutupi sinar"
+            ],
+            answer: 0,
+            explanation: "'Qabdhan yasira' berarti tarikan atau penyusutan bayangan yang berlangsung secara perlahan-lahan."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "وَهُوَ الَّذِي جَعَلَ لَكُمُ اللَّيْلَ لِبَاسًا وَالنَّوْمَ سُبَاتًا وَجَعَلَ النَّهَارَ نُشُورًا",
+            prompt: "Pernyataan yang paling sesuai dengan ayat ini adalah ....",
+            options: [
+              "manusia harus menyebar mencari nafkah",
+              "sebagian manusia bekerja di malam hari",
+              "kuasa Allah atas penciptaan siang dan malam",
+              "Allah menjaga manusia dari kejahatan malam",
+              "siang hari adalah karunia Allah kepada alam"
+            ],
+            answer: 2,
+            explanation: "QS. Al-Furqan ayat 47 menunjukkan kekuasaan dan kasih sayang Allah dalam mengatur pergantian malam untuk beristirahat dan siang untuk beraktivitas."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Arti <span class='arabic-inline'>لِبَاسًا</span> dan <span class='arabic-inline'>سُبَاتًا</span> adalah ....",
+            options: [
+              "penutup dan selimut",
+              "siang dan malam",
+              "baju dan celana",
+              "berusaha dan bersujud",
+              "pakaian dan istirahat"
+            ],
+            answer: 4,
+            explanation: "Kata 'libasa' berarti pakaian (malam menutupi alam laksana pakaian) dan 'subata' berarti istirahat (tidur untuk memulihkan tenaga)."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "وَهُوَ الَّذِي جَعَلَ لَكُمُ اللَّيْلَ لِبَاسًا وَالنَّوْمَ سُبَاتًا وَجَعَلَ النَّهَارَ نُشُورًا",
+            prompt: "Ayat ini menunjukkan bahwa penciptaan siang hari adalah untuk ....",
+            options: [
+              "bertebaran",
+              "berkembang biak",
+              "saling mengenal",
+              "berusaha",
+              "menjaga kehidupan"
+            ],
+            answer: 3,
+            explanation: "Lafal 'nushura' (نُشُورًا) menggambarkan bangkitnya manusia dari tidur di siang hari untuk berusaha dan bekerja mencari karunia Allah."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "وَهُوَ الَّذِي أَرْسَلَ الرِّيَاحَ بُشْرًا بَيْنَ يَدَيْ رَحْمَتِهِ ۚ وَأَنْزَلْنَا مِنَ السَّمَاءِ مَاءً طَهُورًا",
+            prompt: "Pernyataan yang paling sesuai dengan ayat ini adalah ....",
+            options: [
+              "Angin yang membawa rahmat dan bencana",
+              "Allah menjaga peredaran angin secara tepat",
+              "angin sebagai tanda akan datangnya hujan",
+              "Allah mengirim angin untuk meniup awan",
+              "angin adalah sumber energi terbaharukan"
+            ],
+            answer: 2,
+            explanation: "QS. Al-Furqan ayat 48 menjelaskan bahwa Allah mengutus angin sebagai pembawa kabar gembira ('busyran'), yakni tanda yang mendahului datangnya hujan dari langit."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Arti <span class='arabic-inline'>بُشْرًا</span> adalah ....",
+            options: [
+              "pembawa bencana",
+              "penanda hujan",
+              "pemberi peringatan",
+              "penjaga alam",
+              "kabar gembira"
+            ],
+            answer: 4,
+            explanation: "Kata 'busyran' (بُشْرًا) berarti kabar gembira, yakni angin sepoi-sepoi yang menandakan akan segera turunnya hujan."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Arti <span class='arabic-inline'>مَاءً طَهُورًا</span> adalah ....",
+            options: [
+              "air yang turun",
+              "air yang bersih",
+              "air yang mengalir",
+              "air dalam kubangan",
+              "air untuk bersuci"
+            ],
+            answer: 1,
+            explanation: "'Ma'an thahura' (مَاءً طَهُورًا) bermakna air hujan yang murni, bersih, dan menyucikan."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Kata <span class='arabic-inline'>بَيْنَ يَدَيْ</span> menunjukkan ....",
+            options: [
+              "jarak yang panjang",
+              "ruang yang luas",
+              "kecepatan terbatas",
+              "kedua tangan",
+              "waktu yang dekat"
+            ],
+            answer: 4,
+            explanation: "Ungkapan 'baina yadai rahmatihi' merupakan idiom bahasa Arab yang menunjukkan waktu yang dekat atau sesaat sebelum kedatangan rahmat (hujan)."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "لِنُحْيِيَ بِهِ بَلْدَةً مَيْتًا وَنُسْقِيَهُ مِمَّا خَلَقْنَا أَنْعَامًا وَأَنَاسِيَّ كَثِيرًا",
+            prompt: "Pernyataan yang paling sesuai dengan ayat ini adalah ....",
+            options: [
+              "Kemampuan Allah mengatur siklus hujan",
+              "Turunnya Air hujan dengan kadar tertentu",
+              "Air hujan mengalirkan sungai yang kering",
+              "Kekuasaan Allah yang ada pada air hujan",
+              "Curah hujan berbeda satu dengan lainnya"
+            ],
+            answer: 3,
+            explanation: "QS. Al-Furqan ayat 49 menyoroti kekuasaan Allah melalui air hujan yang mampu menghidupkan tanah tandus serta memberi minum makhluk hidup."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "لِنُحْيِيَ بِهِ بَلْدَةً مَيْتًا وَنُسْقِيَهُ مِمَّا خَلَقْنَا أَنْعَامًا وَأَنَاسِيَّ كَثِيرًا",
+            prompt: "Fungsi air hujan dalam ayat ini, terkait manusia dan binatang adalah ....",
+            options: [
+              "menopang kehidupan",
+              "menjaga kehidupan",
+              "memberi air minum",
+              "menumbuhkan tanaman",
+              "mengakhiri kekeringan"
+            ],
+            answer: 2,
+            explanation: "Kata 'wa nusqiyahu' (وَنُسْقِيَهُ) secara langsung berarti 'dan agar Kami memberi minum dengan air itu' kepada hewan ternak dan manusia."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Arti <span class='arabic-inline'>أَنْعَامًا وَأَنَاسِيَّ كَثِيرًا</span> adalah ....",
+            options: [
+              "hewan dan manusia yang banyak",
+              "hewan liar dan hewan yang jinak",
+              "kebanyakan manusia dan hewan",
+              "binatang yang diberdayakan manusia",
+              "manusia yang menguasai binatang"
+            ],
+            answer: 0,
+            explanation: "'An'aman' berarti hewan-hewan ternak dan 'anasiyya katsira' berarti manusia yang banyak."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "وَلَقَدْ صَرَّفْنَاهُ بَيْنَهُمْ لِيَذَّكَّرُوا فَأَبَىٰ أَكْثَرُ النَّاسِ إِلَّا كُفُورًا",
+            prompt: "Perintah yang terdapat dalam ayat ini adalah ....",
+            options: [
+              "membuat hujan buatan jika musim kemarau",
+              "mengambil pelajaran dari pergiliran hujan",
+              "mengerahkan potensi dalam modifikasi hujan",
+              "berdzikir kepada Allah di manapun, kapanpun",
+              "bersyukur kepada Allah atas segala nikmat"
+            ],
+            answer: 1,
+            explanation: "QS. Al-Furqan ayat 50 menyatakan bahwa Allah menggilirkan curah hujan di antara manusia agar mereka merenung dan mengambil pelajaran ('liyadzdzakkaru')."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Arti <span class='arabic-inline'>صَرَّفْنَاهُ بَيْنَهُمْ</span> adalah ....",
+            options: [
+              "hujan menghidupkan bumi yang kering",
+              "manusia harus bersyukur atas nikmat Allah",
+              "giliran mereka mendapat curah hujan tinggi",
+              "jadwal yang ditetapkan Allah sangat tepat",
+              "kami menggilirkan hujan di antara manusia"
+            ],
+            answer: 4,
+            explanation: "'Sharrafnahu bainahum' berarti 'Kami telah mempergilirkan hujan itu di antara mereka (manusia)' dari satu wilayah ke wilayah lainnya."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Kata <span class='arabic-inline'>فَأَبَىٰ أَكْثَرُ النَّاسِ إِلَّا كُفُورًا</span> menunjukkan ....",
+            options: [
+              "manusia menjadi kafir jika tidak beriman",
+              "kebanyakan manusia menjadi musyrik",
+              "banyak manusia yang mengikuti nafsunya",
+              "banyaknya manusia yang kufur nikmat",
+              "Allah memberi balasan atas kekufurannya"
+            ],
+            answer: 3,
+            explanation: "Meskipun telah diberi nikmat hujan secara bergilir, kebanyakan manusia justru enggan bersyukur dan malah mengingkari nikmat Allah ('kufura')."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "وَمِنَ النَّاسِ مَنْ يُعْجِبُكَ قَوْلُهُ فِي الْحَيَاةِ الدُّنْيَا وَيُشْهِدُ اللَّهَ عَلَىٰ مَا فِي قَلْبِهِ وَهُوَ أَلَدُّ الْخِصَامِ",
+            prompt: "Ayat ini menunjukkan perilaku orang ....",
+            options: [
+              "kafir",
+              "musyrik",
+              "mukmin",
+              "munafik",
+              "muslim"
+            ],
+            answer: 3,
+            explanation: "QS. Al-Baqarah ayat 204 menggambarkan sifat orang munafik yang ucapannya manis dan memikat di dunia serta bersumpah atas nama Allah, namun hatinya memusuhi kebenaran."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Arti <span class='arabic-inline'>أَلَدُّ الْخِصَامِ</span> adalah ....",
+            options: [
+              "pembawa bencana dan musibah",
+              "pengacau keamanan masyarakat",
+              "pemberi rasa aman dan tenang",
+              "pencari kesenangan duniawi",
+              "penantang yang paling keras"
+            ],
+            answer: 4,
+            explanation: "'Aladdul khisham' (أَلَدُّ الْخِصَامِ) bermakna penentang atau musuh yang paling keras dan sengit dalam membantah kebenaran."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "وَإِذَا تَوَلَّىٰ سَعَىٰ فِي الْأَرْضِ لِيُفْسِدَ فِيهَا وَيُهْلِكَ الْحَرْثَ وَالنَّسْلَ ۗ وَاللَّهُ لَا يُحِبُّ الْفَسَادَ",
+            prompt: "Jika fenomena LGBT (Lesbian, Gay, Biseksual dan Transgender) akhir-akhir ini dikaitkan dengan ayat ini, maka ....",
+            options: [
+              "mengkhawatirkan norma tatanan masyarakat",
+              "mengingkari dan menyalahi kodrat manusia",
+              "membawa kesengsaraan dunia dan akhirat",
+              "membahayakan, karena merusak keturunan",
+              "manusia kehilangan sisi kemanusiaannya"
+            ],
+            answer: 3,
+            explanation: "Dalam QS. Al-Baqarah ayat 205, kerusakan yang ditimbulkan mencakup 'yuhlikal hartsa wan nasl' (merusak tanaman/lingkungan dan memutus keturunan/generasi manusia)."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Arti <span class='arabic-inline'>وَاللَّهُ لَا يُحِبُّ الْفَسَادَ</span> adalah ....",
+            options: [
+              "Allah mengancam pelaku pembunuhan",
+              "Allah tidak menyukai kekerasan",
+              "Allah tidak memberi toleransi apapun",
+              "Allah memberi balasan setimpal",
+              "Allah tidak menyukai kerusakan"
+            ],
+            answer: 4,
+            explanation: "'Wallahu la yuhibbul fasad' secara harfiah berarti 'Dan Allah tidak menyukai kerusakan' dalam bentuk apa pun di muka bumi."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "وَإِذَا قِيلَ لَهُ اتَّقِ اللَّهَ أَخَذَتْهُ الْعِزَّةُ بِالْإِثْمِ ۚ فَحَسْبُهُ جَهَنَّمُ ۚ وَلَبِئْسَ الْمِهَادُ",
+            prompt: "Perilaku manusia sesuai ayat ini, jika diingatkan untuk bertakwa kepada Allah adalah ....",
+            options: [
+              "mengikuti dan berterimakasih",
+              "bangkit ego kesombongannya",
+              "menghargai dan mengikuti",
+              "menantang dan menolak",
+              "bereaksi secara keras"
+            ],
+            answer: 1,
+            explanation: "Potongan 'akhadzathul 'izzatu bil itsmi' (QS. Al-Baqarah: 206) menggambarkan bangkitnya kesombongan dan keangkuhan seseorang dalam berbuat dosa ketika dinasihati agar bertakwa."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "",
+            prompt: "Arti <span class='arabic-inline'>وَلَبِئْسَ الْمِهَادُ</span> adalah ....",
+            options: [
+              "tempat kembali yang mengerikan",
+              "waktu kembali yang tidak tepat",
+              "rumah yang tidak nyaman ditinggali",
+              "seburuk-buruk tempat tinggal",
+              "hunian yang penuh penderitaan"
+            ],
+            answer: 3,
+            explanation: "'Walabi'sal mihad' berarti 'dan sungguh (neraka Jahanam itu) adalah seburuk-buruk tempat tinggal/hamparan.'"
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "مَا مِنْ مُسْلِمٍ يَغْرِسُ غَرْسًا أَوْ يَزْرَعُ زَرْعًا فَيَأْكُلُ مِنْهُ طَيْرٌ أَوْ إِنْسَانٌ أَوْ بَهِيمَةٌ إِلَّا كَانَ لَهُ بِهِ صَدَقَةٌ",
+            prompt: "Kandungan pokok hadits ini adalah ....",
+            options: [
+              "menjaga keseimbangan alam",
+              "menanam pohon yang berguna",
+              "menyebarkan bibit terbaik",
+              "menggunakan usia produktif",
+              "kelestarian lingkungan hidup"
+            ],
+            answer: 4,
+            explanation: "Hadis riwayat Muslim dari Anas bin Malik ini memotivasi umat Islam untuk menjaga kelestarian lingkungan hidup dengan menanam pohon dan bercocok tanam."
+          },
+          {
+            topic: "Pelestarian Lingkungan",
+            arabic: "مَا مِنْ مُسْلِمٍ يَغْرِسُ غَرْسًا أَوْ يَزْرَعُ زَرْعًا فَيَأْكُلُ مِنْهُ طَيْرٌ أَوْ إِنْسَانٌ أَوْ بَهِيمَةٌ إِلَّا كَانَ لَهُ بِهِ صَدَقَةٌ",
+            prompt: "Pahala bagi penanam tanaman dari setiap buah yang dimakan makhluk Allah adalah ....",
+            options: [
+              "memberi kehidupan makhluk",
+              "setara dengan pahala sedekah",
+              "dihapuskan sebagian dosa",
+              "tabungan kebaikan di akhirat",
+              "memberi rasa teduh di dunia"
+            ],
+            answer: 1,
+            explanation: "Sabda Nabi 'illa kana lahu bihi shadaqah' menegaskan bahwa setiap hasil tanaman yang dimakan burung, manusia, maupun hewan ternak bernilai pahala sedekah bagi penanamnya."
+          }
+        ]
+      },
+
+      dakwah: {
+        title: "Mendakwahkan Keramahan Islam",
+        questions: [
+          {
+            topic: "Dakwah",
+            arabic: "ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ وَجَادِلْهُمْ بِالَّتِي هِيَ أَحْسَنُ ۚ إِنَّ رَبَّكَ هُوَ أَعْلَمُ بِمَنْ ضَلَّ عَنْ سَبِيلِهِ وَهُوَ أَعْلَمُ بِالْمُهْتَدِينَ",
+            prompt: "Pernyataan yang paling sesuai dengan kandungan ayat di atas adalah ....",
+            options: [
+              "Berdakwah harus dilakukan dengan perdebatan keras agar kebenaran segera tampak",
+              "Berdakwah wajib dilakukan dengan cara bijaksana, nasihat yang baik, dan diskusi yang santun",
+              "Kewajiban berdakwah hanya dibebankan kepada para ulama dan tokoh masyarakat",
+              "Pendakwah bertanggung jawab penuh memastikan setiap pendengar memperoleh hidayah",
+              "Dakwah secara terbuka baru boleh dilakukan apabila seluruh kerabat telah beriman"
+            ],
+            answer: 1,
+            explanation: "QS. An-Nahl ayat 125 menetapkan tiga metode utama dakwah yang ramah: bil-hikmah (bijaksana), al-mau'izhah al-hasanah (nasihat yang baik), dan mujadalah billati hiya ahsan (diskusi yang santun)."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ",
+            prompt: "Makna kata <span class='arabic-inline'>بِالْحِكْمَةِ</span> dalam potongan ayat tersebut adalah ....",
+            options: [
+              "Dengan kekuasaan dan ketegasan hukum",
+              "Dengan perdebatan yang mematahkan argumen",
+              "Dengan kebijaksanaan dan keteladanan",
+              "Dengan peringatan keras terhadap pelaku maksiat",
+              "Dengan kelembutan tutur kata semata"
+            ],
+            answer: 2,
+            explanation: "Kata 'bil-hikmah' (بِالْحِكْمَةِ) bermakna menyampaikan dakwah dengan kebijaksanaan, ketepatan sasaran sesuai kondisi objek dakwah, serta keteladanan yang baik."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ",
+            prompt: "Maksud perintah yang terkandung dalam potongan ayat tersebut adalah ....",
+            options: [
+              "Perintah berhijrah meninggalkan kaum yang menentang dakwah",
+              "Kewajiban berdakwah menyeru manusia ke jalan Allah sesuai kemampuan",
+              "Larangan berinteraksi dengan kelompok yang berbeda keyakinan",
+              "Perintah mengumpulkan harta untuk kepentingan dakwah",
+              "Kewajiban membela diri ketika mendapat penghinaan"
+            ],
+            answer: 1,
+            explanation: "Lafal 'Ud'u ila sabili rabbika' merupakan fi'il amr (kata perintah) yang mewajibkan umat Islam menyeru manusia ke jalan Allah sesuai kapasitas dan kemampuannya."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "",
+            prompt: "Arti potongan ayat <span class='arabic-inline'>وَالْمَوْعِظَةِ الْحَسَنَةِ</span> pada QS an-Nahl ayat 125 adalah ....",
+            options: [
+              "Dan bantahlah mereka dengan cara yang lebih baik",
+              "Dan serulah manusia ke jalan Tuhanmu",
+              "Dan berpalinglah dari orang-orang musyrik",
+              "Dan pengajaran atau nasihat yang baik",
+              "Dan berilah peringatan kepada kerabat terdekat"
+            ],
+            answer: 3,
+            explanation: "'Al-mau'idzati al-hasanati' (الْمَوْعِظَةِ الْحَسَنَةِ) secara harfiah berarti pelajaran, pengajaran, atau nasihat yang baik dan menyentuh hati."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "",
+            prompt: "Dalam sebuah forum dialog lintas pemikiran, seorang cendekiawan muslim menyampaikan argumen tentang ajaran Islam secara logis, santun, dan saling menghargai tanpa merendahkan lawan bicara. Strategi dakwah yang diterapkan sesuai QS an-Nahl ayat 125 adalah ....",
+            options: [
+              "Al-hikmah",
+              "Al-mau'idhah al-hasanah",
+              "Al-mujadalah bil-lati hiya ahsan",
+              "Dakwah sirriyah",
+              "Amar ma'ruf bil-yad"
+            ],
+            answer: 2,
+            explanation: "Berdiskusi atau berdialog menggunakan argumen yang logis, santun, dan tidak menjatuhkan martabat lawan bicara merupakan wujud penerapan 'Al-mujadalah bil-lati hiya ahsan'."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "",
+            prompt: "Seorang guru menyampaikan kisah keteladanan sahabat Nabi dengan bahasa yang lembut dan menyentuh hati sehingga para siswa termotivasi untuk rajin bersedekah. Metode dakwah yang digunakan guru tersebut adalah ....",
+            options: [
+              "Al-mujadalah bil-lati hiya ahsan",
+              "Al-mau'idhah al-hasanah",
+              "Dakwah jahriyah",
+              "Al-amr bil-ma'ruf bil-yad",
+              "I'radh 'anil musyrikin"
+            ],
+            answer: 1,
+            explanation: "Menyampaikan nasihat, kisah penuh hikmah, dan motivasi dengan tutur kata lembut yang menggugah kesadaran hati termasuk metode 'Al-mau'idhah al-hasanah'."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "",
+            prompt: "Arti potongan ayat <span class='arabic-inline'>إِنَّ رَبَّكَ هُوَ أَعْلَمُ بِمَنْ ضَلَّ عَنْ سَبِيلِهِ</span> adalah ....",
+            options: [
+              "Sesungguhnya Tuhanmu Dialah yang lebih mengetahui orang-orang yang mendapat petunjuk",
+              "Sesungguhnya Kami memelihara engkau dari kejahatan orang yang memperolok-olok",
+              "Sesungguhnya Tuhanmu Dialah yang lebih mengetahui siapa yang sesat dari jalan-Nya",
+              "Sesungguhnya aku terbebas dari apa yang kamu kerjakan",
+              "Sesungguhnya orang yang mengajak kepada petunjuk mendapat pahala yang besar"
+            ],
+            answer: 2,
+            explanation: "Kata 'biman dhalla 'an sabilihi' berarti 'tentang siapa yang tersesat dari jalan-Nya', sehingga arti lengkapnya adalah sesungguhnya Tuhanmu lebih mengetahui siapa yang sesat dari jalan-Nya."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "إِنَّ رَبَّكَ هُوَ أَعْلَمُ بِمَنْ ضَلَّ عَنْ سَبِيلِهِ وَهُوَ أَعْلَمُ بِالْمُهْتَدِينَ",
+            prompt: "Pelajaran penting bagi seorang pendakwah dari penggalan ayat tersebut adalah ....",
+            options: [
+              "Pendakwah berhak menghakimi keimanan seseorang berdasarkan penampilannya",
+              "Tugas pendakwah sebatas menyampaikan kebenaran, sedangkan hidayah adalah urusan Allah",
+              "Dakwah harus dihentikan apabila masyarakat menolak seruan pada pertemuan pertama",
+              "Pendakwah tidak perlu mempelajari kondisi psikologis masyarakat yang didakwahi",
+              "Keberhasilan dakwah hanya diukur dari banyaknya jamaah yang hadir"
+            ],
+            answer: 1,
+            explanation: "Penutup QS. An-Nahl: 125 mengingatkan pendakwah agar tidak berkecil hati atas penolakan karena kewajiban dai hanya menyampaikan kebenaran, sedangkan hidayah sepenuhnya hak Allah."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "",
+            prompt: "Dalam penjelasan QS an-Nahl ayat 125 pada buku ajar, kewajiban berdakwah dan mengubah kemungkaran disesuaikan dengan kemampuan setiap muslim. Urutan tahapan mengubah kemungkaran menurut hadis riwayat Muslim yang dikutip dalam bab tersebut adalah ....",
+            options: [
+              "Dengan lisan, lalu tangan (kekuasaan), kemudian hati",
+              "Dengan hati, lalu lisan, kemudian tangan (kekuasaan)",
+              "Dengan harta, lalu jabatan, kemudian doa",
+              "Dengan tangan (kekuasaan), lalu lisan, kemudian hati",
+              "Dengan nasihat, lalu perdebatan, kemudian keteladanan"
+            ],
+            answer: 3,
+            explanation: "Dalam hadis riwayat Muslim dari Abu Sa'id al-Khudri, Nabi memerintahkan mengubah kemungkaran secara berurutan: dengan tangan/kekuasaan (biyadihi), jika tidak mampu dengan lisan (bilisanihi), dan jika tidak mampu dengan hati (biqalbihi)."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "",
+            prompt: `<div>Perhatikan studi kasus dan ayat berikut!</div>
+              <div class="case-study-box">
+                Pada fase awal kenabian di Makkah, Rasulullah saw. menempuh pendekatan bertahap dengan membangun ketahanan akidah pada lingkaran terdekat secara senyap sebelum beralih ke seruan terbuka di ruang publik. Ketika turun firman Allah Swt. dalam QS. asy-Syu'ara [26]: 214:
+                <div class="case-study-verse">وَأَنْذِرْ عَشِيرَتَكَ الْأَقْرَبِينَ</div>
+                Rasulullah saw. menghimpun kerabat Bani Hasyim dan Bani Abdul Muthalib untuk menyampaikan peringatan secara langsung sekaligus menegaskan bahwa ikatan kekerabatan tidak menggugurkan tanggung jawab iman masing-masing. Pola ini relevan dengan strategi dakwah kontemporer yang mematangkan kesiapan internal komunitas inti sebelum memperluas gerakan ke ruang publik yang majemuk.
+              </div>
+              <div>Berdasarkan analisis keterkaitan antara studi kasus sirah tersebut dan kandungan tafsir QS. asy-Syu'ara [26]: 214, prinsip metodologis yang mendasari pentahapan dakwah adalah ....</div>`,
+            options: [
+              "memusatkan pembinaan awal pada lingkaran terdekat guna membentuk konsensus sosial yang kokoh sehingga potensi resistensi masyarakat luas dapat diredam sejak tahap perintisan",
+              "menyelaraskan kedalaman materi dakwah dengan tingkat kematangan intelektual audiens agar pesan tauhid dapat diterima secara rasional tanpa menimbulkan gejolak psikologis pada sasaran",
+              "menyesuaikan skala jangkauan dakwah secara bertahap dengan kesiapan kondisi melalui penguatan fondasi di lingkungan terdekat sebelum memperluas seruan ke ruang publik terbuka",
+              "membatasi ruang lingkup tanggung jawab peringatan pada komunitas inti hingga tercapai kemapanan otoritas sosial yang memadai untuk menghadapi penolakan di ruang publik",
+              "mengarahkan seluruh energi dakwah pada penguasaan struktur sosial kabilah besar terlebih dahulu agar penyampaian risalah di ruang publik memperoleh perlindungan politik"
+            ],
+            answer: 2,
+            explanation: "Dalam tafsir QS. Asy-Syu'ara [26]: 214 serta pelajaran sirah dakwah fase awal (sirriyah), pentahapan dakwah didasarkan pada prinsip menyesuaikan skala jangkauan dakwah secara bertahap dengan kesiapan kondisi—yakni memperkuat fondasi akidah dan ketahanan internal di lingkungan keluarga/kerabat terdekat terlebih dahulu sebelum melangkah ke dakwah terbuka di ruang publik."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "",
+            prompt: "Arti potongan ayat <span class='arabic-inline'>وَأَنْذِرْ عَشِيرَتَكَ الْأَقْرَبِينَ</span> adalah ....",
+            options: [
+              "Dan rendahkanlah dirimu terhadap orang-orang beriman",
+              "Dan sampaikanlah secara terang-terangan apa yang diperintahkan",
+              "Dan berilah peringatan kepada kerabat-kerabatmu yang terdekat",
+              "Dan berpalinglah dari orang-orang yang mempersekutukan Allah",
+              "Dan ajaklah mereka kepada jalan Tuhanmu dengan hikmah"
+            ],
+            answer: 2,
+            explanation: "'Wa andzir' berarti dan berilah peringatan, sedangkan ''asyiratakal aqrabin' berarti kerabat-kerabatmu yang terdekat."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "",
+            prompt: "Pada fase dakwah secara sembunyi-sembunyi kepada orang-orang terdekat, lahir generasi pertama yang memeluk Islam (as-sabiquna al-awwalun). Berikut ini yang termasuk tokoh generasi pertama tersebut sebagaimana dijelaskan dalam buku ajar adalah ....",
+            options: [
+              "Khalid bin Walid, Amr bin Ash, dan Abu Sufyan",
+              "Khadijah r.a., Abu Bakar ash-Shiddiq, dan Ali bin Abi Thalib",
+              "Mu'awiyah bin Abi Sufyan, Ikrimah bin Abi Jahal, dan Wahsyi",
+              "Thufail bin Amr, Abu Dzar al-Ghifari, dan Salman al-Farisi",
+              "Sa'ad bin Mu'adz, Usaid bin Hudhair, dan As'ad bin Zurarah"
+            ],
+            answer: 1,
+            explanation: "Golongan pertama yang menyambut seruan Islam pada masa dakwah sirriyah (as-sabiquna al-awwalun) di antaranya adalah Siti Khadijah r.a., Abu Bakar ash-Shiddiq, Ali bin Abi Thalib, dan Zaid bin Haritsah."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "وَاخْفِضْ جَنَاحَكَ لِمَنِ اتَّبَعَكَ مِنَ الْمُؤْمِنِينَ",
+            prompt: "Perilaku yang diperintahkan dalam ayat tersebut kepada seorang pendakwah atau pemimpin adalah ....",
+            options: [
+              "Menjaga jarak dari pengikut agar wibawa kepemimpinan tetap terjaga",
+              "Bersikap rendah hati dan lemah lembut terhadap orang-orang beriman yang mengikuti",
+              "Memberikan sanksi tegas kepada pengikut yang lambat memahami ajaran agama",
+              "Mengutamakan golongan bangsawan dalam setiap majelis ilmu",
+              "Menyembunyikan identitas keislaman di hadapan masyarakat luas"
+            ],
+            answer: 1,
+            explanation: "Ungkapan 'wakhfidh janahaka' (QS. Asy-Syu'ara: 215) secara kiasan bermakna merendahkan sayap, yaitu bersikap tawaduk (rendah hati), santun, dan lemah lembut kepada para pengikut yang beriman."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "فَإِنْ عَصَوْكَ فَقُلْ إِنِّي بَرِيءٌ مِمَّا تَعْمَلُونَ",
+            prompt: "Maksud dari ayat tersebut ketika keluarga atau masyarakat mendurhakai seruan dakwah adalah ....",
+            options: [
+              "Pendakwah diperintahkan memutus hubungan silaturahmi secara total",
+              "Pendakwah menegaskan bahwa dirinya tidak bertanggung jawab atas perbuatan buruk mereka",
+              "Pendakwah boleh membalas ejekan mereka dengan ucapan yang serupa",
+              "Pendakwah wajib memaksa keluarga agar segera mengikuti keyakinannya",
+              "Pendakwah tidak perlu lagi mendoakan kebaikan bagi kerabatnya"
+            ],
+            answer: 1,
+            explanation: "QS. Asy-Syu'ara ayat 216 mengajarkan sikap tegas tanpa kekerasan: apabila kerabat tetap mendurhakai seruan, pendakwah menyatakan berlepas diri dari perbuatan dosa mereka tanpa memutus silaturahmi."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "",
+            prompt: "Arti kata <span class='arabic-inline'>بَرِيءٌ</span> dalam QS asy-Syu'ara ayat 216 adalah ....",
+            options: [
+              "Terbebas atau tidak bertanggung jawab",
+              "Bersedih hati dan kecewa",
+              "Berpaling dengan penuh kemarahan",
+              "Memohonkan ampunan",
+              "Menunggu keputusan"
+            ],
+            answer: 0,
+            explanation: "Kata 'bari'un' (بَرِيءٌ) bermakna terbebas, berlepas diri, atau tidak ikut bertanggung jawab atas perbuatan buruk yang dilakukan orang lain."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "",
+            prompt: "Dalam penjelasan QS asy-Syu'ara ayat 214-216, kerabat dekat sering kali menjadi tantangan paling awal dalam berdakwah, sebagaimana dialami oleh Nabi Nuh a.s., Nabi Ibrahim a.s., dan Nabi Luth a.s. Pelajaran yang dapat diambil dari kisah para nabi tersebut adalah ....",
+            options: [
+              "Dakwah kepada keluarga sebaiknya ditunda hingga seluruh masyarakat menerima Islam",
+              "Hubungan kekerabatan otomatis menjamin seseorang mudah menerima kebenaran",
+              "Keberhasilan dakwah diukur dari kesungguhan menyampaikan pesan, bukan banyaknya pengikut",
+              "Seorang nabi diperbolehkan meninggalkan kewajiban dakwah jika ditolak keluarganya",
+              "Penolakan keluarga merupakan tanda bahwa metode dakwah yang digunakan keliru"
+            ],
+            answer: 2,
+            explanation: "Kisah penolakan keluarga para nabi mengajarkan bahwa nilai keberhasilan dakwah terletak pada ketulusan dan kesungguhan dalam menyampaikan risalah kebenaran, bukan pada kuantitas pengikut."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "فَاصْدَعْ بِمَا تُؤْمَرُ وَأَعْرِضْ عَنِ الْمُشْرِكِينَ",
+            prompt: "Perintah yang terkandung dalam ayat tersebut adalah ....",
+            options: [
+              "Melaksanakan dakwah secara rahasia di rumah Arqam bin Abi al-Arqam",
+              "Menyampaikan dakwah Islam secara terang-terangan dan berpaling dari kaum musyrik",
+              "Menunda penyampaian wahyu hingga jumlah kaum muslimin mencapai seribu orang",
+              "Mengadakan perdebatan terbuka di depan Ka'bah setiap hari",
+              "Menghindari pertemuan dengan seluruh penduduk kota Makkah"
+            ],
+            answer: 1,
+            explanation: "QS. Al-Hijr ayat 94 menandai dimulainya fase dakwah secara terbuka/terang-terangan ('fashda' bima tu'mar') serta perintah tidak menghiraukan gangguan kaum musyrikin."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "",
+            prompt: "Arti kata <span class='arabic-inline'>فَاصْدَعْ</span> pada QS al-Hijr ayat 94 adalah ....",
+            options: [
+              "Maka bersabarlah dengan kesabaran yang indah",
+              "Maka berilah peringatan secara sembunyi-sembunyi",
+              "Maka sampaikanlah dengan tegas dan terang-terangan",
+              "Maka mohonlah perlindungan kepada Tuhanmu",
+              "Maka bertasbihlah dengan memuji Tuhanmu"
+            ],
+            answer: 2,
+            explanation: "Lafal 'fashda'' (فَاصْدَعْ) berarti maka sampaikanlah atau nyatakanlah secara tegas, lantang, dan terang-terangan."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "",
+            prompt: "Arti kata <span class='arabic-inline'>الْمُسْتَهْزِئِينَ</span> dalam QS al-Hijr ayat 95 adalah ....",
+            options: [
+              "Orang-orang yang mendapat petunjuk",
+              "Orang-orang yang bersabar",
+              "Orang-orang yang berbuat kebajikan",
+              "Orang-orang yang memperolok-olok",
+              "Orang-orang yang berhijrah"
+            ],
+            answer: 3,
+            explanation: "'Al-mustahzi'in' (الْمُسْتَهْزِئِينَ) adalah bentuk jamak yang berarti orang-orang yang mengejek atau memperolok-olok ajaran agama."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "إِنَّا كَفَيْنَاكَ الْمُسْتَهْزِئِينَ",
+            prompt: "Maksud dari ayat tersebut adalah ....",
+            options: [
+              "Allah memerintahkan Rasul-Nya membalas setiap ejekan kaum musyrikin",
+              "Allah menjamin keselamatan dan memelihara Rasulullah saw. dari kejahatan para pengolok-olok",
+              "Kaum musyrikin akan segera meminta maaf kepada Rasulullah saw.",
+              "Para pengolok-olok tidak akan pernah mendengarkan seruan dakwah",
+              "Rasulullah saw. dilarang berdakwah di tempat umum yang ramai"
+            ],
+            answer: 1,
+            explanation: "QS. Al-Hijr ayat 95 merupakan jaminan perlindungan langsung dari Allah ('Inna kafainakal mustahzi'in') bahwa Dia memelihara Nabi Muhammad saw. dari makar para pengejek."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "الَّذِينَ يَجْعَلُونَ مَعَ اللَّهِ إِلَٰهًا آخَرَ ۚ فَسَوْفَ يَعْلَمُونَ",
+            prompt: "Maksud kalimat <span class='arabic-inline'>فَسَوْفَ يَعْلَمُونَ</span> pada ayat tersebut adalah ....",
+            options: [
+              "Mereka akan segera memahami kebenaran ilmu pengetahuan dunia",
+              "Mereka kelak akan mengetahui akibat buruk dari perbuatan syirik mereka",
+              "Mereka telah mengetahui sejarah para nabi terdahulu",
+              "Mereka akan mengajarkan kebaikan kepada generasi berikutnya",
+              "Mereka mengetahui bahwa dakwah Islam akan tersebar ke seluruh dunia"
+            ],
+            answer: 1,
+            explanation: "Ungkapan 'fasaufa ya'lamun' pada QS. Al-Hijr ayat 96 berisi peringatan tegas bahwa orang-orang yang menyekutukan Allah kelak di akhirat akan mengetahui konsekuensi buruk perbuatan mereka."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "",
+            prompt: "Meskipun dakwah secara terang-terangan sempat mendapat penolakan keras dari masyarakat Quraisy, beberapa tokoh yang awalnya memusuhi Islam akhirnya memeluk Islam. Dua tokoh yang dicontohkan dalam buku ajar sebagai bukti keberhasilan dakwah terbuka tersebut adalah ....",
+            options: [
+              "Abu Lahab dan Abu Jahal",
+              "Utbah bin Rabi'ah dan Syaibah bin Rabi'ah",
+              "Khalid bin Walid dan Amr bin Ash",
+              "Walid bin Mughirah dan Umayyah bin Khalaf",
+              "Musailamah al-Kadzdzab dan Tulaihah"
+            ],
+            answer: 2,
+            explanation: "Khalid bin Walid dan Amr bin Ash merupakan contoh tokoh Quraisy yang semula menentang dakwah, namun akhirnya tersentuh kebenaran Islam dan menjadi pembela Islam terkemuka."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "عَنْ أَبِي هُرَيْرَةَ أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ مَنْ دَعَا إِلَىٰ هُدًى كَانَ لَهُ مِنَ الْأَجْرِ مِثْلُ أُجُورِ مَنْ تَبِعَهُ لَا يَنْقُصُ ذَٰلِكَ مِنْ أُجُورِهِمْ شَيْئًا وَمَنْ دَعَا إِلَىٰ ضَلَالَةٍ كَانَ عَلَيْهِ مِنَ الْإِثْمِ مِثْلُ آثَامِ مَنْ تَبِعَهُ لَا يَنْقُصُ ذَٰلِكَ مِنْ آثَامِهِمْ شَيْئًا",
+            prompt: "Kandungan pokok hadis riwayat Muslim tersebut adalah ....",
+            options: [
+              "Larangan berdebat dengan ahli kitab dalam urusan akidah",
+              "Keutamaan orang yang mengajak kepada kebaikan dan ancaman bagi pengajak kesesatan",
+              "Kewajiban menghormati tamu dan memuliakan tetangga",
+              "Tata cara memulai dakwah kepada keluarga dan kerabat dekat",
+              "Keutamaan menuntut ilmu agama di majelis para ulama"
+            ],
+            answer: 1,
+            explanation: "Hadis riwayat Muslim dari Abu Hurairah r.a. menjelaskan dua konsekuensi besar: pahala berlipat bagi orang yang menyeru kepada petunjuk (huda) dan dosa berlipat bagi yang mengajak pada kesesatan (dhalalah)."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "",
+            prompt: "Arti potongan hadis <span class='arabic-inline'>كَانَ لَهُ مِنَ الْأَجْرِ مِثْلُ أُجُورِ مَنْ تَبِعَهُ</span> adalah ....",
+            options: [
+              "Baginya dosa seperti dosa orang-orang yang mengikutinya",
+              "Hal itu tidak mengurangi pahala mereka sedikit pun",
+              "Barangsiapa yang mengajak kepada petunjuk",
+              "Baginya pahala seperti pahala orang-orang yang mengikutinya",
+              "Hal itu tidak mengurangi dosa-dosa mereka sedikit pun"
+            ],
+            answer: 3,
+            explanation: "'Kana lahu minal ajri mitslu ujuri man tabi'ahu' berarti baginya (orang yang mengajak kebaikan) pahala yang setara dengan pahala semua orang yang mengikutinya."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "لَا يَنْقُصُ ذَٰلِكَ مِنْ أُجُورِهِمْ شَيْئًا",
+            prompt: "Maksud dari pernyataan Rasulullah saw. dalam potongan hadis tersebut adalah ....",
+            options: [
+              "Pahala orang yang mengikuti dakwah akan dibagi rata kepada pendakwahnya",
+              "Pahala yang diterima pendakwah sama sekali tidak mengurangi pahala orang-orang yang mengikutinya",
+              "Pendakwah hanya mendapatkan pahala apabila ia juga mengamalkan ajakannya",
+              "Pengikut kebaikan memperoleh pahala yang lebih sedikit daripada perintisnya",
+              "Pahala kebaikan akan terputus apabila pendakwah telah wafat"
+            ],
+            answer: 1,
+            explanation: "'La yanqushu dzalika min ujurihim syai'a' menegaskan bahwa pahala melimpah yang diberikan kepada pendakwah tidak mengurangi jatah pahala para pengikutnya sedikit pun."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "وَمَنْ دَعَا إِلَىٰ ضَلَالَةٍ كَانَ عَلَيْهِ مِنَ الْإِثْمِ مِثْلُ آثَامِ مَنْ تَبِعَهُ",
+            prompt: "Makna yang terkandung dalam potongan hadis tersebut adalah ....",
+            options: [
+              "Orang yang tersesat karena ketidaktahuan akan langsung diampuni dosanya",
+              "Barangsiapa mengajak kepada kesesatan, ia menanggung dosa sebanyak dosa orang yang mengikutinya",
+              "Dosa pengajak keburukan akan berkurang jika banyak orang yang mengikutinya",
+              "Setiap manusia hanya menanggung dosa perbuatannya sendiri tanpa terkait orang lain",
+              "Mengajak kepada kesesatan tidak berdosa selama tidak dilakukan dengan paksaan"
+            ],
+            answer: 1,
+            explanation: "Sebaliknya, siapa pun yang mempelopori atau mengajak pada kemaksiatan dan kesesatan akan memikul beban dosa yang setara dengan dosa orang-orang yang terpengaruh mengikutinya."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "",
+            prompt: "Di era digital, seseorang membuat konten tutorial ibadah yang benar di media sosial sehingga ditonton dan dipraktikkan oleh ribuan orang. Berdasarkan HR. Muslim dari Abu Hurairah r.a., fenomena tersebut menunjukkan bahwa dakwah dapat menjadi ....",
+            options: [
+              "Sarana mencari popularitas dan keuntungan materi semata",
+              "Pengganti kewajiban belajar langsung kepada guru agama",
+              "Amal jariyah yang pahalanya terus mengalir selama kebaikan itu diikuti",
+              "Bentuk dakwah sirriyah yang hanya ditujukan untuk kalangan terbatas",
+              "Penyebab berkurangnya pahala orang-orang yang menonton konten tersebut"
+            ],
+            answer: 2,
+            explanation: "Konten edukasi kebaikan yang terus bermanfaat dan diamalkan orang lain menjadi bagian dari amal jariyah yang mengalirkan pahala berkelanjutan bagi pembuatnya."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "",
+            prompt: "Secara bahasa, kata dakwah berasal dari bahasa Arab yang berarti ....",
+            options: [
+              "Memaksa atau mewajibkan",
+              "Mengajak atau memanggil",
+              "Membantah atau berdebat",
+              "Menghukum atau menegur",
+              "Menyembunyikan atau menjaga"
+            ],
+            answer: 1,
+            explanation: "Secara etimologis (bahasa), kata 'dakwah' (دَعْوَةٌ) berasal dari fi'il da'a–yad'u–da'watan yang berarti mengajak, menyeru, atau memanggil."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "",
+            prompt: "Dalam aktivitas diskusi Bab V mengenai ragam metode komunikasi dakwah dalam Al-Qur'an, istilah yang bermakna perkataan yang lemah lembut sehingga mampu meluluhkan hati lawan bicara yang bersikap keras adalah ....",
+            options: [
+              "Qaulan sadidan",
+              "Qaulan ma'rufan",
+              "Qaulan layyinan",
+              "Qaulan kariman",
+              "Qaulan maysuran"
+            ],
+            answer: 2,
+            explanation: "'Qaulan layyinan' (قَوْلًا لَيِّنًا) berarti perkataan yang lemah lembut dan menyentuh hati, sebagaimana diperintahkan Allah kepada Nabi Musa dan Harun saat berdakwah kepada Fir'aun (QS. Thaha: 44)."
+          },
+          {
+            topic: "Dakwah",
+            arabic: "",
+            prompt: "Agar dakwah berjalan efektif dan membawa keramahan Islam di tengah masyarakat, langkah awal yang harus dilakukan oleh seorang pendakwah menurut rangkuman Bab V adalah ....",
+            options: [
+              "Mengkritik kesalahan masyarakat secara terbuka di ruang publik",
+              "Memulai dakwah dari diri sendiri dan keluarga terdekat terlebih dahulu",
+              "Menguasai seluruh cabang ilmu fikih sebelum mengajak orang berbuat baik",
+              "Menunggu dukungan penuh dari seluruh tokoh masyarakat setempat",
+              "Menggunakan retorika yang keras agar masyarakat merasa takut"
+            ],
+            answer: 1,
+            explanation: "Dakwah yang efektif dimulai dari keteladanan diri sendiri (ibda' binafsik) lalu merangkul keluarga serta kerabat terdekat sebelum meluas ke masyarakat umum."
+          }
+        ]
+      }
+    };
+
+    const QUIZ_DATA = {
+      sederhana: BASE_PACKS.sederhana,
+      lingkungan: BASE_PACKS.lingkungan,
+      dakwah: BASE_PACKS.dakwah,
+      semua: {
+        title: "Semua Soal (Gabungan)",
+        questions: [
+          ...BASE_PACKS.sederhana.questions,
+          ...BASE_PACKS.lingkungan.questions,
+          ...BASE_PACKS.dakwah.questions
+        ]
+      }
+    };
+
+    // State
+    let currentPackKey = "sederhana";
+    let currentMode = "practice"; // "practice" | "exam" | "ilmu"
+    let currentQuestionIndex = 0;
+    let userSelections = {};    // { qIdx: optIdx }
+    let doubtfulQuestions = {}; // { qIdx: true }
+    let checkedQuestions = {};  // { qIdx: true }
+    let examSubmitted = false;
+
+    // Timer State (120 minutes)
+    const EXAM_DURATION_SEC = 120 * 60;
+    let remainingSeconds = EXAM_DURATION_SEC;
+    let timerInterval = null;
+
+    const LETTERS = ["A", "B", "C", "D", "E"];
+
+    // DOM Elements
+    const questionCard = document.getElementById("questionCard");
+    const qNumLabel = document.getElementById("qNumLabel");
+    const qTopicTag = document.getElementById("qTopicTag");
+    const qDoubtTag = document.getElementById("qDoubtTag");
+    const qStatusBadge = document.getElementById("qStatusBadge");
+    const qArabicBlock = document.getElementById("qArabicBlock");
+    const qPromptBlock = document.getElementById("qPromptBlock");
+    const qOptionsList = document.getElementById("qOptionsList");
+    const qExplanationBox = document.getElementById("qExplanationBox");
+    const qExplanationTitle = document.getElementById("qExplanationTitle");
+    const qExplanationBody = document.getElementById("qExplanationBody");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const doubtBtn = document.getElementById("doubtBtn");
+    const checkBtn = document.getElementById("checkBtn");
+
+    const navGrid = document.getElementById("navGrid");
+    const timerPill = document.getElementById("timerPill");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const modeInfoText = document.getElementById("modeInfoText");
+    const statAnswered = document.getElementById("statAnswered");
+    const statTotal = document.getElementById("statTotal");
+    const statDoubt = document.getElementById("statDoubt");
+    const statPracticeScore = document.getElementById("statPracticeScore");
+    const statCorrect = document.getElementById("statCorrect");
+    const statWrong = document.getElementById("statWrong");
+    const submitExamWrapper = document.getElementById("submitExamWrapper");
+    const examResultCard = document.getElementById("examResultCard");
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      remainingSeconds = EXAM_DURATION_SEC;
+      timerPill.classList.remove("urgent");
+      timerDisplay.textContent = formatTime(remainingSeconds);
+
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        timerDisplay.textContent = formatTime(Math.max(0, remainingSeconds));
+
+        if (remainingSeconds <= 300) {
+          timerPill.classList.add("urgent");
+        }
+
+        if (remainingSeconds <= 0) {
+          stopTimer();
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function resetState() {
+      const pack = QUIZ_DATA[currentPackKey];
+      currentQuestionIndex = 0;
+      userSelections = {};
+      doubtfulQuestions = {};
+      checkedQuestions = {};
+      examSubmitted = false;
+      examResultCard.classList.remove("visible");
+
+      if (currentMode === "exam") {
+        timerPill.classList.add("active");
+        submitExamWrapper.classList.add("visible");
+        statPracticeScore.style.display = "none";
+        modeInfoText.innerHTML =
+          "<strong>Mode Simulasi Ujian (120 Menit):</strong> Kerjakan per soal, gunakan tombol <em>Ragu-ragu</em> bila belum yakin, lalu klik <em>Submit Ujian</em> untuk melihat nilai & pembahasan.";
+        startTimer();
+      } else if (currentMode === "ilmu") {
+        stopTimer();
+        timerPill.classList.remove("active", "urgent");
+        submitExamWrapper.classList.remove("visible");
+        statPracticeScore.style.display = "none";
+        pack.questions.forEach((q, idx) => {
+          userSelections[idx] = q.answer;
+        });
+        modeInfoText.innerHTML =
+          "<strong>Mode Ilmu:</strong> Seluruh soal sudah terisi kunci jawaban beserta pembahasannya. Gunakan <em>Sebelumnya / Selanjutnya</em> atau nomor soal untuk mempelajari materi.";
+      } else {
+        stopTimer();
+        timerPill.classList.remove("active", "urgent");
+        submitExamWrapper.classList.remove("visible");
+        statPracticeScore.style.display = "inline-block";
+        modeInfoText.innerHTML =
+          "<strong>Mode Latihan:</strong> Kerjakan per soal, tandai <em>Ragu-ragu</em> bila perlu, dan tekan <em>Periksa Jawaban</em> untuk melihat kunci & pembahasan.";
+      }
+
+      buildNavGrid();
+      renderCurrentQuestion();
+      updateStats();
+    }
+
+    function buildNavGrid() {
+      const pack = QUIZ_DATA[currentPackKey];
+      navGrid.innerHTML = "";
+      statTotal.textContent = pack.questions.length;
+
+      pack.questions.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-dot";
+        btn.textContent = idx + 1;
+        btn.addEventListener("click", () => goToQuestion(idx));
+        navGrid.appendChild(btn);
+      });
+    }
+
+    function goToQuestion(idx) {
+      const total = QUIZ_DATA[currentPackKey].questions.length;
+      if (idx < 0 || idx >= total) return;
+      currentQuestionIndex = idx;
+      renderCurrentQuestion();
+
+      const activeDot = navGrid.children[idx];
+      if (activeDot) {
+        activeDot.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+
+    function isQuestionRevealed(qIdx) {
+      if (currentMode === "ilmu") return true;
+      if (currentMode === "practice") return Boolean(checkedQuestions[qIdx]);
+      if (currentMode === "exam") return examSubmitted;
+      return false;
+    }
+
+    function renderCurrentQuestion() {
+      const pack = QUIZ_DATA[currentPackKey];
+      const total = pack.questions.length;
+      const qIdx = currentQuestionIndex;
+      const q = pack.questions[qIdx];
+      const chosen = userSelections[qIdx];
+      const revealed = isQuestionRevealed(qIdx);
+      const isDoubt = Boolean(doubtfulQuestions[qIdx]);
+
+      // Header
+      qNumLabel.textContent = `Soal ${qIdx + 1} dari ${total}`;
+      qTopicTag.textContent = q.topic;
+      qDoubtTag.classList.toggle("visible", isDoubt);
+
+      // Card & Status Badge
+      questionCard.className = "q-card";
+      qStatusBadge.className = "q-status-badge";
+      qStatusBadge.textContent = "";
+
+      if (revealed) {
+        if (currentMode === "ilmu") {
+          questionCard.classList.add("status-ilmu");
+          qStatusBadge.classList.add("ilmu");
+          qStatusBadge.textContent = `🧠 Kunci: ${LETTERS[q.answer]}`;
+        } else if (chosen === undefined) {
+          questionCard.classList.add("status-unanswered");
+          qStatusBadge.classList.add("unanswered");
+          qStatusBadge.textContent = "Tidak Dijawab";
+        } else if (chosen === q.answer) {
+          questionCard.classList.add("status-correct");
+          qStatusBadge.classList.add("correct");
+          qStatusBadge.textContent = "✔ Jawaban Benar";
+        } else {
+          questionCard.classList.add("status-wrong");
+          qStatusBadge.classList.add("wrong");
+          qStatusBadge.textContent = "✘ Jawaban Salah";
+        }
+      }
+
+      // Arabic Text
+      if (q.arabic) {
+        qArabicBlock.style.display = "block";
+        qArabicBlock.innerHTML = q.arabic;
+      } else {
+        qArabicBlock.style.display = "none";
+        qArabicBlock.innerHTML = "";
+      }
+
+      // Prompt
+      qPromptBlock.innerHTML = q.prompt;
+
+      // Options
+      qOptionsList.innerHTML = "";
+      q.options.forEach((optText, optIdx) => {
+        const optEl = document.createElement("div");
+        optEl.className = "option-item";
+
+        if (revealed) {
+          optEl.classList.add("locked");
+          if (optIdx === q.answer) {
+            optEl.classList.add("correct-answer");
+          } else if (optIdx === chosen && chosen !== q.answer) {
+            optEl.classList.add("wrong-answer");
+          }
+        } else if (optIdx === chosen) {
+          optEl.classList.add("selected");
+        }
+
+        optEl.innerHTML = `
+          <span class="option-letter">${LETTERS[optIdx]}</span>
+          <span class="option-text">${optText}</span>
+        `;
+
+        if (!revealed) {
+          optEl.addEventListener("click", () => handleSelectOption(optIdx));
+        }
+
+        qOptionsList.appendChild(optEl);
+      });
+
+      // Explanation
+      if (revealed) {
+        qExplanationTitle.textContent = `💡 Kunci Jawaban: ${LETTERS[q.answer]} — ${q.options[q.answer]}`;
+        qExplanationBody.textContent = q.explanation;
+        qExplanationBox.classList.add("visible");
+      } else {
+        qExplanationBox.classList.remove("visible");
+      }
+
+      // Navigation Buttons State
+      prevBtn.disabled = qIdx === 0;
+      nextBtn.disabled = qIdx === total - 1;
+
+      doubtBtn.classList.toggle("active", isDoubt);
+      doubtBtn.textContent = isDoubt ? "🚩 Ditandai Ragu-ragu" : "🚩 Ragu-ragu";
+
+      if (currentMode === "practice") {
+        checkBtn.style.display = "inline-flex";
+        checkBtn.disabled = revealed;
+        checkBtn.textContent = revealed ? "✔ Sudah Diperiksa" : "✔ Periksa Jawaban";
+      } else {
+        checkBtn.style.display = "none";
+      }
+
+      syncNavGrid();
+    }
+
+    function handleSelectOption(optIdx) {
+      const qIdx = currentQuestionIndex;
+      if (isQuestionRevealed(qIdx)) return;
+
+      userSelections[qIdx] = optIdx;
+      renderCurrentQuestion();
+      updateStats();
+    }
+
+    function toggleDoubt() {
+      const qIdx = currentQuestionIndex;
+      if (doubtfulQuestions[qIdx]) {
+        delete doubtfulQuestions[qIdx];
+      } else {
+        doubtfulQuestions[qIdx] = true;
+      }
+      renderCurrentQuestion();
+      updateStats();
+    }
+
+    function checkCurrentPracticeQuestion() {
+      if (currentMode !== "practice") return;
+      const qIdx = currentQuestionIndex;
+      if (checkedQuestions[qIdx]) return;
+
+      if (userSelections[qIdx] === undefined) {
+        alert("Pilih salah satu opsi jawaban (A–E) terlebih dahulu sebelum memeriksa jawaban.");
+        return;
+      }
+
+      checkedQuestions[qIdx] = true;
+      renderCurrentQuestion();
+      updateStats();
+    }
+
+    function syncNavGrid() {
+      const pack = QUIZ_DATA[currentPackKey];
+      const dots = navGrid.children;
+
+      pack.questions.forEach((q, idx) => {
+        const dot = dots[idx];
+        if (!dot) return;
+
+        dot.className = "nav-dot";
+        if (idx === currentQuestionIndex) {
+          dot.classList.add("current");
+        }
+
+        const chosen = userSelections[idx];
+        const isDoubt = Boolean(doubtfulQuestions[idx]);
+        const revealed = isQuestionRevealed(idx);
+
+        if (revealed) {
+          if (currentMode === "ilmu") {
+            dot.classList.add("nav-ilmu");
+          } else if (chosen === q.answer) {
+            dot.classList.add("nav-correct");
+          } else if (chosen !== undefined) {
+            dot.classList.add("nav-wrong");
+          }
+          if (isDoubt) dot.classList.add("has-flag");
+        } else {
+          if (isDoubt) {
+            dot.classList.add("doubtful");
+          } else if (chosen !== undefined) {
+            dot.classList.add("answered");
+          }
+        }
+      });
+    }
+
+    function submitExam(autoTimeout = false) {
+      if (examSubmitted) return;
+
+      const pack = QUIZ_DATA[currentPackKey];
+      const total = pack.questions.length;
+      const answeredCount = Object.keys(userSelections).length;
+      const doubtCount = Object.keys(doubtfulQuestions).length;
+
+      if (!autoTimeout && (answeredCount < total || doubtCount > 0)) {
+        const msgParts = [];
+        if (answeredCount < total) msgParts.push(`baru ${answeredCount} dari ${total} soal yang dijawab`);
+        if (doubtCount > 0) msgParts.push(`masih ada ${doubtCount} soal bertanda ragu-ragu`);
+        const ok = confirm(`Perhatian: ${msgParts.join(" dan ")}. Yakin ingin submit ujian dan melihat nilai sekarang?`);
+        if (!ok) return;
+      }
+
+      examSubmitted = true;
+      stopTimer();
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+
+      pack.questions.forEach((q, idx) => {
+        const chosen = userSelections[idx];
+        if (chosen === undefined) {
+          unansweredCount++;
+        } else if (chosen === q.answer) {
+          correctCount++;
+        } else {
+          wrongCount++;
+        }
+      });
+
+      const finalScoreVal = Math.round((correctCount / total) * 100);
+      const elapsedSec = EXAM_DURATION_SEC - Math.max(0, remainingSeconds);
+
+      document.getElementById("resultTitle").textContent = `Hasil Simulasi Ujian — ${pack.title}`;
+      document.getElementById("finalScore").textContent = finalScoreVal;
+      document.getElementById("resCorrect").textContent = `${correctCount} soal`;
+      document.getElementById("resWrong").textContent = `${wrongCount} soal`;
+      document.getElementById("resUnanswered").textContent = `${unansweredCount} soal`;
+      document.getElementById("resTimeUsed").textContent = formatTime(elapsedSec);
+
+      examResultCard.classList.add("visible");
+      submitExamWrapper.classList.remove("visible");
+
+      currentQuestionIndex = 0;
+      renderCurrentQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateStats() {
+      const pack = QUIZ_DATA[currentPackKey];
+      statAnswered.textContent = Object.keys(userSelections).length;
+      statDoubt.textContent = Object.keys(doubtfulQuestions).length;
+
+      if (currentMode === "practice") {
+        let c = 0;
+        let w = 0;
+        Object.keys(checkedQuestions).forEach((idx) => {
+          if (userSelections[idx] === pack.questions[idx].answer) c++;
+          else w++;
+        });
+        statCorrect.textContent = c;
+        statWrong.textContent = w;
+      }
+    }
+
+    // Button Event Listeners
+    prevBtn.addEventListener("click", () => goToQuestion(currentQuestionIndex - 1));
+    nextBtn.addEventListener("click", () => goToQuestion(currentQuestionIndex + 1));
+    doubtBtn.addEventListener("click", toggleDoubt);
+    checkBtn.addEventListener("click", checkCurrentPracticeQuestion);
+    document.getElementById("submitExamBtn").addEventListener("click", () => submitExam(false));
+
+    document.querySelectorAll("#packSelector .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.pack === currentPackKey) return;
+        document.querySelectorAll("#packSelector .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentPackKey = btn.dataset.pack;
+        resetState();
+      });
+    });
+
+    document.querySelectorAll("#modeSelector .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.mode === currentMode) return;
+        document.querySelectorAll("#modeSelector .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+        resetState();
+      });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (currentMode !== "ilmu" && Object.keys(userSelections).length > 0) {
+        if (!confirm("Reset seluruh jawaban dan tanda ragu-ragu pada paket soal ini?")) return;
+      }
+      resetState();
+    });
+
+    // Keyboard Shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      const key = e.key.toUpperCase();
+
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goToQuestion(currentQuestionIndex - 1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goToQuestion(currentQuestionIndex + 1);
+      } else if (["A", "B", "C", "D", "E"].includes(key)) {
+        handleSelectOption(LETTERS.indexOf(key));
+      } else if (key === "R") {
+        toggleDoubt();
+      } else if (e.key === "Enter" && currentMode === "practice") {
+        e.preventDefault();
+        checkCurrentPracticeQuestion();
+      }
+    });
+
+    // Dark/Light Theme Toggle
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      themeToggle.textContent = isDark ? "☀️ Terang" : "🌙 Gelap";
+    });
+
+    // Boot
+    resetState();
+  </script>
+</body>
+</html>
